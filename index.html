@@ -5540,7 +5540,7 @@ const store = {
 };
 let RESULTS = store.get(P_ + "results", {});
 let IMPORTED = store.get(P_ + "import", { units: [] });
-const S = { unit: null, station: "all", level: null, core: false, name: store.get(P_ + "name", "") };
+const S = { unit: null, station: "all", level: null, core: false, name: (window.VT_SERVER ? VT_SERVER.fullName : store.get(P_ + "name", "")) };
 let LAST = store.get(P_ + "last", null);
 if (LAST){ Object.assign(S, { unit: LAST.unit, station: LAST.station, level: LAST.level, core: !!LAST.core }); }
 
@@ -5711,6 +5711,10 @@ function confetti(){
    Schema 1.X.Y: X = neue Funktionen oder Kurse, Y = Korrekturen.
    ========================================================= */
 const CHANGELOG = [
+  { v: "1.7.0", d: "30.11.2026", items: [
+    "Lernlandkarte: Jede Unit ist ein Reiseziel, an jeder Station gibt es bis zu drei Sterne",
+    "„Zum nächsten Halt“ führt direkt zur nächsten Station, die noch Übung braucht",
+    "Server-Version: Klassenziel – die Lerngruppe sammelt gemeinsam XP für eine Reise mit Zwischenstationen" ] },
   { v: "1.6.0", d: "30.11.2026", items: [
     "Versionsnummer unten auf der Startseite, Verlauf zum Nachlesen",
     "Hinweis „Neu in dieser Version“ nach jedem Update",
@@ -5792,7 +5796,78 @@ const VERSION_CSS = `
 .verbig.sec{background:transparent;color:var(--ink,#222);border:2px solid var(--line,#ccd)}
 .verbig:disabled{opacity:.6}`;
 
-document.head.insertAdjacentHTML("beforeend", "<style>" + VERSION_CSS + "</style>");
+/* =========================================================
+   LERNLANDKARTE: jede Unit ist ein Reiseziel, jede Station ein Halt.
+   Sterne pro Station: 1 ★ = eine Übung mit mindestens 70 %, 2 ★ = drei Übungen, 3 ★ = fünf Übungen.
+   ========================================================= */
+const MAP_SIGHTS = {
+  en: ["🏰", "🎡", "🌉", "🗽", "🏟️", "🌋", "🏝️", "🎢", "🚂", "⛵", "🏔️", "🌆"],
+  es: ["🏛️", "💃", "🥘", "⛪", "🏖️", "🐂", "🌵", "🎸", "🏰", "⛰️", "🌅", "🎨"]
+};
+function mapStars(n){ return "★".repeat(n) + "☆".repeat(3 - n); }
+function lernkarte(){
+  if (typeof TST !== "undefined") TST = null;
+  const us = units(), sights = MAP_SIGHTS[LANG] || MAP_SIGHTS.en;
+  let total = 0, got = 0, next = null;
+  const cur = unitById(S.unit);
+  const rows = us.map((u, ui) => {
+    const sts = u.stations.filter(s => (s.words || []).length);
+    const nodes = sts.map(s => {
+      const n = Game.stars(s.id); total += 3; got += n;
+      if (!next && n === 0 && (!cur || u.id === cur.id || us.indexOf(cur) < ui)) next = s.id;
+      return { s, n };
+    });
+    const done = nodes.length && nodes.every(x => x.n === 3), sum = nodes.reduce((a, x) => a + x.n, 0);
+    return { u, ui, nodes, done, sum };
+  });
+  if (!next){ const f = rows.flatMap(r => r.nodes).find(x => x.n < 3); if (f) next = f.s.id; }
+  const pct = total ? Math.round(got / total * 100) : 0;
+  app.innerHTML = `
+    <div class="row" style="align-items:center;gap:10px"><button class="btn sec" onclick="home()">← Zurück</button><h1 style="margin:0">🗺️ Deine Lernlandkarte</h1></div>
+    <p class="muted">${esc(COURSE.title)} · ${esc(COURSE.book)} – jede ${LANG === "es" ? "Unidad" : "Unit"} ist ein Reiseziel. Sammle an jedem Halt drei Sterne: ★ eine Übung mit mindestens 70 %, ★★ drei Übungen, ★★★ fünf Übungen.</p>
+    <div class="card mapsum"><div><b>⭐ ${got} von ${total} Sternen</b><div class="progress" style="margin-top:6px"><i style="width:${pct}%"></i></div></div>
+      ${next ? `<button class="btn" onclick="mapGo('${next}')">Zum nächsten Halt →</button>` : `<span class="tag">🏆 Alles geschafft!</span>`}</div>
+    <div class="lmap">
+      ${rows.map(r => `
+        <section class="lreg ${r.done ? "done" : ""} ${r.ui % 2 ? "right" : ""}" aria-label="${esc(r.u.name)}">
+          <div class="lhead"><span class="lsight" aria-hidden="true">${r.done ? "🏁" : sights[r.ui % sights.length]}</span>
+            <div><b>${esc(r.u.name)}</b><small>${r.sum}/${r.nodes.length * 3} ★</small></div></div>
+          <div class="lpath">
+            ${r.nodes.map(x => `<button class="lnode s${x.n} ${x.s.id === next ? "next" : ""}" onclick="mapGo('${x.s.id}')" aria-label="${esc(x.s.name)}: ${x.n} von 3 Sternen">
+              <span class="ldot">${x.s.id === next ? "📍" : x.n === 3 ? "✔" : (x.s.name.match(/\d+/) || [x.s.name.slice(0, 2)])[0]}</span>
+              <span class="lname">${esc(x.s.name)}</span><span class="lstars">${mapStars(x.n)}</span></button>`).join('<span class="lroad" aria-hidden="true"></span>')}
+          </div>
+        </section>`).join('<div class="ljoin" aria-hidden="true"></div>')}
+    </div>`;
+  window.scrollTo(0, 0);
+  if (window.VT_SERVER && VT_SERVER.onMap) VT_SERVER.onMap(app);
+}
+function mapGo(sid){
+  const u = units().find(x => x.stations.some(s => s.id === sid)); if (!u) return;
+  S.unit = u.id; setStations([sid]); home();
+  const t = document.querySelector(".exgrid, #exList, .grid"); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+const LERNKARTE_CSS = `
+.mapsum{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}.mapsum>div{flex:1;min-width:220px}
+.lmap{display:flex;flex-direction:column;align-items:stretch;gap:0;margin:10px 0 30px}
+.lreg{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:14px 16px;max-width:640px;width:92%;box-shadow:0 4px 0 var(--line)}
+.lreg.right{align-self:flex-end}.lreg.done{border-color:#f5b400;box-shadow:0 4px 0 #f5b400}
+.lhead{display:flex;gap:12px;align-items:center;margin-bottom:10px}.lhead b{display:block;font-size:18px}.lhead small{color:var(--muted)}
+.lsight{font-size:34px;line-height:1}
+.lpath{display:flex;align-items:center;flex-wrap:wrap;gap:4px 0}
+.lroad{flex:1 1 16px;min-width:12px;max-width:40px;border-top:4px dashed var(--line);height:0;align-self:center;margin-top:-28px}
+.lnode{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;cursor:pointer;font:inherit;color:inherit;padding:4px;min-width:72px;min-height:44px}
+.ldot{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;background:var(--bg,#eee);border:3px solid var(--line)}
+.lnode.s1 .ldot{border-color:#9db4ff}.lnode.s2 .ldot{border-color:#5b8def;background:#e8efff;color:#1d3b8f}.lnode.s3 .ldot{border-color:#f5b400;background:#fff4cc;color:#7a5600}
+.lnode.next .ldot{border-color:var(--pri,#ff6b35);animation:lpulse 1.6s infinite}
+@keyframes lpulse{0%,100%{box-shadow:0 0 0 0 rgba(255,107,53,.45)}50%{box-shadow:0 0 0 9px rgba(255,107,53,0)}}
+@media (prefers-reduced-motion: reduce){.lnode.next .ldot{animation:none}}
+.lname{font-size:12.5px;font-weight:600;max-width:88px;text-align:center;line-height:1.2}
+.lstars{font-size:13px;color:#e0a100;letter-spacing:1px}
+.ljoin{width:4px;height:26px;margin:0 auto;border-left:4px dashed var(--line)}
+.pmap{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}`;
+
+document.head.insertAdjacentHTML("beforeend", "<style>" + VERSION_CSS + LERNKARTE_CSS + "</style>");
 function home(){
   if (typeof TST !== "undefined") TST = null;
   if (!HAS_CORE) S.core = false;
@@ -7083,7 +7158,7 @@ const Game = (() => {
     rollDay();
     if (pct >= 70) add(10);
     if (pct >= 100){ add(10); unlock("perfect"); }
-    unlock("start");
+    unlock("start"); trackStations(ex, pct);
     P.todayRuns[resKey(ex)] = (P.todayRuns[resKey(ex)] || 0) + 1;
     const main = EXERCISES.filter(e => !e.extra && exAvailable(e.id));
     if (main.length >= 4 && main.every(e => RESULTS[resKey(e.id)])) unlock("all");
@@ -7144,6 +7219,7 @@ const Game = (() => {
       </div>
       <div class="pbrow"><span class="plab">Abzeichen ${P.badges.length}/${BADGES.length}</span>
         ${BADGES.map((b, i) => `<button class="pb ${P.badges.includes(b[0]) ? "on" : ""}" onclick="Game.badgeInfo(${i})" aria-label="${esc(b[2])}">${b[1]}</button>`).join("")}</div>
+      <div class="pmap"><button class="btn teal" onclick="lernkarte()">🗺️ Lernlandkarte</button><span class="muted" style="font-size:14px">Sammle Sterne an jedem Halt deiner Reise durchs Buch.</span></div>
       <div class="pcode">💾 Dein Spielstand-Code: <b class="code">${code()}</b>
         <span class="spacer"></span>
         <button class="linkbtn" onclick="const r=document.getElementById('hcode');r.hidden=!r.hidden;if(!r.hidden)document.getElementById('hcodeIn').focus()">Code eingeben</button>
@@ -7157,6 +7233,13 @@ const Game = (() => {
       ${P.xp === 0 ? '<p class="muted" style="font-size:14px;margin:8px 0 0">Neu hier? Einfach loslegen. Wenn du schon gespielt hast, tippe auf „Code eingeben“.</p>' : ""}
     </div>`;
   }
+  function trackStations(ex, pct){
+    const u = unitById(S.unit); if (!u || /^test/.test(ex)) return;
+    const ids = selIds().length ? selIds() : u.stations.map(s => s.id);
+    P.st = P.st || {};
+    ids.forEach(id => { const r = P.st[id] || (P.st[id] = {}); r[ex] = Math.max(r[ex] || 0, Math.round(pct)); });
+  }
+  function stars(sid){ const r = (P.st || {})[sid]; if (!r) return 0; const n = Object.values(r).filter(v => v >= 70).length; return n >= 5 ? 3 : n >= 3 ? 2 : n >= 1 ? 1 : 0; }
   function badgeInfo(i){
     const b = BADGES[i]; const on = P.badges.includes(b[0]);
     toast(`${b[1]} <b>${b[2]}</b><br><small>${b[3]}${on ? " – geschafft! ✔" : " – noch nicht geschafft"}</small>`);
@@ -7209,7 +7292,7 @@ const Game = (() => {
     $("#switchBtn").onclick = () => switchPlayer($("#switchBtn"));
     if (focusCode) setTimeout(() => $("#codeIn").focus(), 50);
   }
-  return { correct, wrong, miss, startEx, finishEx, resultHTML, homeHTML, openProfile, badgeInfo, loadFrom, switchPlayer, chip, mistakeWords, code, decode, load, reset, toast,
+  return { stars, correct, wrong, miss, startEx, finishEx, resultHTML, homeHTML, openProfile, badgeInfo, loadFrom, switchPlayer, chip, mistakeWords, code, decode, load, reset, toast,
            get xp(){ return P.xp; }, get weekStreak(){ return P.weekStreak; }, get profile(){ return P; } };
 })();
 function renderXP(pulse){
@@ -7394,6 +7477,16 @@ function progressQR(){
   const body = ["VP1", COURSE.tsalt, cut(S.name, 30), P.xp, P.weekStreak, P.badges.length, Object.keys(P.mistakes).length, P.repaired || 0, minutesNow().toString(36), mis].join("|");
   showQR("📤 Mein Fortschritt", body + "|" + (tfnv(PSALT + body) >>> 0).toString(36), `${esc(S.name)} · ⚡ ${P.xp} XP · ${P.badges.length} Abzeichen<br>Zeige diesen Code deiner Lehrkraft zum Scannen.`);
 }
+/* Fortschritt als Text (Server-Version schickt ihn automatisch an die Lehrkraft) */
+function progressPayloadStr(){
+  if (!S.name) return null;
+  const P = Game.profile, cut = (s, n) => String(s).replace(/[|^~\n]/g, "/").slice(0, n);
+  const orig = new Map(); BUILTIN.units.forEach(u => u.stations.forEach(s => (s.words || []).forEach(w => orig.set(norm(w.en) + "|" + norm(w.de), w))));
+  const mis = Object.entries(P.mistakes).sort((a, b) => b[1].n - a[1].n).slice(0, 12)
+    .map(([k]) => { const w = orig.get(k) || { en: k.split("|")[0], de: k.split("|")[1] || "" }; return cut(w.en, 30) + "~" + cut(w.de, 30); }).join("^");
+  const body = ["VP1", COURSE.tsalt, cut(S.name, 30), P.xp, P.weekStreak, P.badges.length, Object.keys(P.mistakes).length, P.repaired || 0, minutesNow().toString(36), mis].join("|");
+  return body + "|" + (tfnv(PSALT + body) >>> 0).toString(36);
+}
 /* ---------- Test ---------- */
 let TST = null;        /* laufender Test: { cfg, items, att } */
 function testHome(prefill, msg){
@@ -7402,7 +7495,7 @@ function testHome(prefill, msg){
     <div class="row"><button class="btn sec" onclick="home()">← Zurück</button></div>
     <h1 style="margin-top:16px">📝 Test schreiben</h1>
     <div class="card testcard">
-      <label class="tlab">Dein Vorname<input id="tName" class="typein" maxlength="30" value="${esc(S.name)}" autocomplete="off" autocorrect="off" spellcheck="false"></label>
+      <label class="tlab">Dein Vorname<input id="tName" class="typein" maxlength="30" value="${esc(S.name)}" ${window.VT_SERVER ? "readonly" : ""} autocomplete="off" autocorrect="off" spellcheck="false"></label>
       <label class="tlab">Test-Code von deiner Lehrkraft<input id="tCode" class="typein codein" placeholder="XXXX-XXXX-XXXX" value="${esc(prefill || "")}" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false"></label>
       <div class="row" style="margin-top:14px"><button class="btn big" id="tGo">Weiter →</button><span id="tMsg" class="muted">${msg || ""}</span></div>
       ${att && att.done ? `<p style="margin:14px 0 0"><button class="linkbtn" onclick="testResult()">📄 Mein letztes Testergebnis zeigen</button></p>` : ""}
@@ -7489,7 +7582,7 @@ function testFinish(){
   });
   const r = { code: cfg.code, name: att.name, score, max: items.length, n: items.length, leaves: att.leaves,
     mins: Math.max(1, Math.round((Date.now() - (att.t0 || Date.now())) / 60000)), start: att.start, wrong };
-  att.done = true; att.result = r; att.payload = testPayload(r, TSALT); att.showSol = cfg.sol;
+  att.done = true; att.result = r; att.payload = testPayload(r, TSALT); att.showSol = cfg.sol; if (window.VT_SERVER) VT_SERVER.submit("t", att.payload);
   store.set(TKEY, att); TST = null;
   testResult();
 }
@@ -7841,7 +7934,7 @@ document.addEventListener("click", e => {
   const a = inp.selectionStart ?? inp.value.length, z = inp.selectionEnd ?? inp.value.length;
   inp.value = inp.value.slice(0, a) + b.dataset.ch + inp.value.slice(z); inp.focus(); inp.setSelectionRange(a + 1, a + 1);
 });
-{ const _home0 = home; home = function(){ _home0(); app.insertAdjacentHTML("beforeend", versionLine()); };
+{ const _home0 = home; home = function(){ _home0(); app.insertAdjacentHTML("beforeend", versionLine()); if (window.VT_SERVER && VT_SERVER.onHome) VT_SERVER.onHome(app); };
   const _cc0 = chooseCourse; chooseCourse = function(){ _cc0(); app.insertAdjacentHTML("beforeend", versionLine()); };
   if (!/[?&]test=/.test(location.search)) setTimeout(maybeShowNews, 700); }
 if (NEED_CHOICE) chooseCourse(); else { home(); renderXP(); }

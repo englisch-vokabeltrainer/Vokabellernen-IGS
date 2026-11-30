@@ -3,6 +3,12 @@
 Schema 1.X.Y: X steigt bei neuen Funktionen oder Kursen, Y bei Korrekturen.
 Vokabeltrainer und Lehrkraft-Zentrale tragen immer dieselbe Versionsnummer und sollten gemeinsam hochgeladen werden.
 
+## 1.7.0 – 30.11.2026
+
+- Lernlandkarte: Jede Unit ist ein Reiseziel, an jeder Station gibt es bis zu drei Sterne
+- „Zum nächsten Halt“ führt direkt zur nächsten Station, die noch Übung braucht
+- Server-Version: Klassenziel – die Lerngruppe sammelt gemeinsam XP für eine Reise mit Zwischenstationen
+
 ## 1.6.0 – 30.11.2026
 
 - Versionsnummer unten auf der Startseite, Verlauf zum Nachlesen
