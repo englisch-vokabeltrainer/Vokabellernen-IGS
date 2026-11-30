@@ -5705,6 +5705,94 @@ function confetti(){
 /* =========================================================
    STARTSEITE: Auswahl Unit → Station → Niveau
    ========================================================= */
+/* =========================================================
+   VERSION und VERSIONSVERLAUF (gilt für Vokabeltrainer und Lehrkraft-Zentrale)
+   Neue Version: oben in CHANGELOG einen Eintrag ergänzen – APP_VERSION folgt automatisch.
+   Schema 1.X.Y: X = neue Funktionen oder Kurse, Y = Korrekturen.
+   ========================================================= */
+const CHANGELOG = [
+  { v: "1.6.0", d: "30.11.2026", items: [
+    "Versionsnummer unten auf der Startseite, Verlauf zum Nachlesen",
+    "Hinweis „Neu in dieser Version“ nach jedem Update",
+    "Knopf „Auf neue Version prüfen“ lädt die App frisch vom Server",
+    "Die Lehrkraft-Zentrale zeigt, mit welcher App-Version ein Test bearbeitet wurde" ] },
+  { v: "1.5.2", d: "27.11.2026", items: [
+    "Grammatik: Aufgaben mit mehreren richtigen Antworten werden jetzt alle akzeptiert",
+    "Ortsangaben-Aufgaben mit deutschem Hinweis eindeutig gemacht" ] },
+  { v: "1.5.1", d: "27.11.2026", items: [
+    "Wortnetze nach Geschlecht: Beim Antippen wird der Artikel nicht mehr vorgesprochen",
+    "Spanisch: rund 40 Einträge aus den Wortlisten korrigiert",
+    "Indefinido: abgeleitete Verben (mantener, obtener, proponer …), -ducir und -uir richtig konjugiert" ] },
+  { v: "1.5.0", d: "27.11.2026", items: [
+    "Spanisch 6 (¡Hola! bis Unidad 3) und Spanisch 7 (ab Unidad 4) als eigene Kurse",
+    "Englisch 6: Unit 5 vollständig und Unit 6 ergänzt" ] },
+  { v: "1.4.0", d: "26.11.2026", items: [
+    "Neuer Kurs Englisch 5 (Orange Line 1)",
+    "Grammatik passend zu jeder Unit und Station von Orange Line 1–4, mit Wiederholung älterer Themen",
+    "Tests können die Grammatik der gewählten Stations enthalten" ] },
+  { v: "1.3.0", d: "November 2026", items: [
+    "Eine App für Englisch und Spanisch mit Kurswahl nach Jahrgang",
+    "Spanisch mit Konjugation, Akzent-Leiste und Wortnetzen nach Geschlecht",
+    "Englisch: Übung „Irregular verbs“" ] },
+  { v: "1.2.0", d: "November 2026", items: [
+    "Vokabeltests: Lehrkraft-Zentrale erzeugt Test-Codes",
+    "Ergebnis als QR-Code, Auswertung per iPad-Kamera",
+    "Übungsfortschritt als QR-Code" ] },
+  { v: "1.1.0", d: "November 2026", items: [
+    "XP, Combos, Tagesziel, Abzeichen und Fehlerwörter",
+    "Spielstand-Code und Spielerwechsel",
+    "Fortschritt direkt auf der Startseite" ] },
+  { v: "1.0.0", d: "November 2026", items: [
+    "Erste Vokabeltrainer für Englisch 6 und 8 mit Karteikarten, Tippen, Memory, Wortnetzen und Niveaus" ] }
+];
+const APP_VERSION = CHANGELOG[0].v, APP_VDATE = CHANGELOG[0].d;
+const verCmp = (a, b) => { const x = String(a).split(".").map(Number), y = String(b).split(".").map(Number); for (let i = 0; i < 3; i++){ if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); } return 0; };
+const verEsc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function versionLine(){
+  return `<div class="verline"><button type="button" class="verbtn" onclick="showVersions()">Version ${APP_VERSION} · ${APP_VDATE}</button></div>`;
+}
+function verOverlay(html){
+  let o = document.getElementById("verOverlay");
+  if (!o){ o = document.createElement("div"); o.id = "verOverlay"; o.className = "verov"; document.body.appendChild(o);
+    o.addEventListener("click", e => { if (e.target === o) o.remove(); }); }
+  o.innerHTML = `<div class="verbox" role="dialog" aria-modal="true">${html}</div>`;
+  const b = o.querySelector(".verclose"); if (b) b.focus();
+}
+function verItems(e){ return `<h3>Version ${e.v} <small>${verEsc(e.d)}</small></h3><ul>${e.items.map(i => `<li>${verEsc(i)}</li>`).join("")}</ul>`; }
+function showVersions(){
+  verOverlay(`<h2>Versionsverlauf</h2><p class="vermuted">Du nutzt Version ${APP_VERSION}.</p>
+    <div class="verlist">${CHANGELOG.map(verItems).join("")}</div>
+    <div class="verrow"><button type="button" class="verbig" onclick="checkUpdate(this)">🔄 Auf neue Version prüfen</button>
+    <button type="button" class="verbig sec verclose" onclick="document.getElementById('verOverlay').remove()">Schließen</button></div>`);
+}
+/* Lädt die Seite am Zwischenspeicher vorbei neu (wichtig auf iPads) */
+function checkUpdate(btn){
+  if (btn){ btn.disabled = true; btn.textContent = "Wird geladen …"; }
+  const go = () => { const u = new URL(location.href); u.searchParams.set("v", Date.now().toString(36)); location.replace(u.toString()); };
+  try { fetch(location.pathname, { cache: "reload" }).then(go, go); } catch (e) { go(); }
+}
+/* Nach einem Update einmal zeigen, was neu ist */
+function maybeShowNews(){
+  let seen = null;
+  try { seen = localStorage.getItem("app_version_seen"); localStorage.setItem("app_version_seen", APP_VERSION); } catch (e) { return; }
+  if (!seen || verCmp(seen, APP_VERSION) >= 0) return;
+  const news = CHANGELOG.filter(e => verCmp(e.v, seen) > 0).slice(0, 3);
+  verOverlay(`<h2>✨ Neu in Version ${APP_VERSION}</h2><div class="verlist">${news.map(verItems).join("")}</div>
+    <div class="verrow"><button type="button" class="verbig verclose" onclick="document.getElementById('verOverlay').remove()">Los geht's</button></div>`);
+}
+const VERSION_CSS = `
+.verline{text-align:center;margin:22px 0 6px}
+.verbtn{background:none;border:0;color:var(--muted,#667);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 12px}
+.verov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px}
+.verbox{background:var(--card,#fff);color:var(--ink,#222);border-radius:16px;max-width:520px;width:100%;max-height:85vh;overflow:auto;padding:22px 24px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.verbox h2{margin:0 0 6px}.verbox h3{margin:14px 0 4px;font-size:16px}.verbox h3 small{font-weight:400;color:var(--muted,#667)}
+.verbox ul{margin:0;padding-left:20px;line-height:1.45}.vermuted{color:var(--muted,#667);margin:0}
+.verrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.verbig{flex:1;min-height:44px;border-radius:12px;border:0;background:var(--pri,#3b5bdb);color:#fff;font:inherit;font-weight:700;cursor:pointer;padding:0 14px}
+.verbig.sec{background:transparent;color:var(--ink,#222);border:2px solid var(--line,#ccd)}
+.verbig:disabled{opacity:.6}`;
+
+document.head.insertAdjacentHTML("beforeend", "<style>" + VERSION_CSS + "</style>");
 function home(){
   if (typeof TST !== "undefined") TST = null;
   if (!HAS_CORE) S.core = false;
@@ -7266,15 +7354,15 @@ function testPayload(r, salt){
   let more = 0;
   while (recs.length && bytes(head + recs.join("^")) > MAX - 8){ recs.pop(); more++; }
   if (more) recs.push("+~" + more);
-  const body = head + "|" + recs.join("^");
+  const body = head + "|" + recs.join("^") + "|" + APP_VERSION;
   return body + "|" + (tfnv(salt + body) >>> 0).toString(36);
 }
 function testParse(txt, salt){
   const i = txt.lastIndexOf("|"); if (i < 0) return null;
   const body = txt.slice(0, i);
   if ((tfnv(salt + body) >>> 0).toString(36) !== txt.slice(i + 1)) return null;
-  const f = body.split("|"); if (f[0] !== "VT1" || f.length !== 10) return null;
-  return { code: f[1], name: f[2], score: +f[3] / 2, max: +f[4] / 2, n: +f[5], leaves: +f[6], mins: +f[7], start: parseInt(f[8], 36),
+  const f = body.split("|"); if (f[0] !== "VT1" || (f.length !== 10 && f.length !== 11)) return null;
+  return { ver: f[10] || "", code: f[1], name: f[2], score: +f[3] / 2, max: +f[4] / 2, n: +f[5], leaves: +f[6], mins: +f[7], start: parseInt(f[8], 36),
     more: f[9] && /(^|\^)\+~\d+$/.test(f[9]) ? +f[9].split("+~").pop() : 0,
     wrong: f[9] ? f[9].split("^").filter(x => !x.startsWith("+~")).map(x => { const [t, key, sol, ans, h] = x.split("~"); return { t, key, sol, ans, p: h === "1" ? 0.5 : 0 }; }) : [] };
 }
@@ -7753,6 +7841,9 @@ document.addEventListener("click", e => {
   const a = inp.selectionStart ?? inp.value.length, z = inp.selectionEnd ?? inp.value.length;
   inp.value = inp.value.slice(0, a) + b.dataset.ch + inp.value.slice(z); inp.focus(); inp.setSelectionRange(a + 1, a + 1);
 });
+{ const _home0 = home; home = function(){ _home0(); app.insertAdjacentHTML("beforeend", versionLine()); };
+  const _cc0 = chooseCourse; chooseCourse = function(){ _cc0(); app.insertAdjacentHTML("beforeend", versionLine()); };
+  if (!/[?&]test=/.test(location.search)) setTimeout(maybeShowNews, 700); }
 if (NEED_CHOICE) chooseCourse(); else { home(); renderXP(); }
 { const q = new URLSearchParams(location.search).get("test"); if (q && !NEED_CHOICE) testHome(q); }
 </script>
