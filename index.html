@@ -376,6 +376,12 @@ body.dark #listView .lv-head{position:static!important;background:none!important
   .cert .sig{gap:12px;margin:0}
 }
 </style>
+<script>
+/* Besucherzählung mit GoatCounter: keine Cookies, nur der Seitenpfad (ohne Test-Codes) */
+if (!window.VT_SERVER){ window.goatcounter = { path: function(){ return location.pathname; } };
+  var gcs = document.createElement("script"); gcs.async = true; gcs.src = "https://gc.zgo.at/count.js";
+  gcs.setAttribute("data-goatcounter", "https://fhusmann90.goatcounter.com/count"); document.head.appendChild(gcs); }
+</script>
 </head>
 <body>
 <header>
@@ -5711,6 +5717,8 @@ function confetti(){
    Schema 1.X.Y: X = neue Funktionen oder Kurse, Y = Korrekturen.
    ========================================================= */
 const CHANGELOG = [
+  { v: "1.7.1", d: "11.12.2026", items: [
+    "Besucherzählung mit GoatCounter (ohne Cookies, ohne Test-Codes in der Statistik)" ] },
   { v: "1.7.0", d: "30.11.2026", items: [
     "Lernlandkarte: Jede Unit ist ein Reiseziel, an jeder Station gibt es bis zu drei Sterne",
     "„Zum nächsten Halt“ führt direkt zur nächsten Station, die noch Übung braucht",
