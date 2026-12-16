@@ -3,6 +3,13 @@
 Schema 1.X.Y: X steigt bei neuen Funktionen oder Kursen, Y bei Korrekturen.
 Vokabeltrainer und Lehrkraft-Zentrale tragen immer dieselbe Versionsnummer und sollten gemeinsam hochgeladen werden.
 
+## 1.8.0 – 16.12.2026
+
+- Neu: Französisch 6–9 mit dem Wortschatz aus Tous ensemble 1–4 (rund 1.800 Einträge)
+- Konjugation auf Französisch: Présent, Passé composé (mit être und Angleichung) und Imparfait
+- Wortnetze nach Geschlecht (le/la) und Akzent-Tasten für é, è, ç, œ …
+- Lehrkraft-Zentrale: Tests für die Französisch-Kurse
+
 ## 1.7.1 – 11.12.2026
 
 - Besucherzählung mit GoatCounter (ohne Cookies, ohne Test-Codes in der Statistik)
