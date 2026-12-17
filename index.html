@@ -7839,6 +7839,8 @@ function confetti(){
    Schema 1.X.Y: X = neue Funktionen oder Kurse, Y = Korrekturen.
    ========================================================= */
 const CHANGELOG = [
+  { v: "1.8.1", d: "17.12.2026", items: [
+    "Spielstand-Code aus einem anderen Kurs: Die App erkennt den Kurs und bietet an, dorthin zu wechseln und den Code zu laden" ] },
   { v: "1.8.0", d: "16.12.2026", items: [
     "Neu: Französisch 6–9 mit dem Wortschatz aus Tous ensemble 1–4 (rund 1.800 Einträge)",
     "Konjugation auf Französisch: Présent, Passé composé (mit être und Angleichung) und Imparfait",
@@ -9314,12 +9316,12 @@ const Game = (() => {
     for (let i = 0; i < 15; i++){ s = B32[Number(v & 31n)] + s; v >>= 5n; }
     return s.slice(0, 5) + "-" + s.slice(5, 10) + "-" + s.slice(10);
   }
-  function decode(str){
+  function decode(str, salt = SALT){
     const c = String(str).toUpperCase().replace(/O/g, "0").replace(/[IL]/g, "1").replace(/[^0-9A-Z]/g, "");
     if (c.length !== 15 || [...c].some(ch => !B32.includes(ch))) return null;
     let v = 0n; for (const ch of c) v = (v << 5n) | BigInt(B32.indexOf(ch));
     const chk = v & 0xFFFFFn, payload = v >> 20n;
-    if (BigInt(fnv(SALT + payload.toString()) & 0xFFFFF) !== chk) return null;
+    if (BigInt(fnv(salt + payload.toString()) & 0xFFFFF) !== chk) return null;
     const bits = Number((payload >> 39n) & 0xFFFFn);
     return { xp: Number(payload & 0xFFFFFn), weekStreak: Number((payload >> 20n) & 127n), lastWeek: Number((payload >> 27n) & 4095n),
              badges: BADGES.filter((b, i) => bits & (1 << i)).map(b => b[0]) };
@@ -9385,6 +9387,13 @@ const Game = (() => {
   }
   function loadFrom(inp, msg){
     if (load(inp.value)){ msg.textContent = "✔ Spielstand geladen!"; toast("✔ Spielstand geladen!"); setTimeout(() => { if ($("#unitSel")) home(); if ($("#profileModal").classList.contains("show")) openProfile(); }, 700); return true; }
+    const other = COURSES.find(c => c.id !== COURSE.id && decode(inp.value, c.salt));
+    if (other){
+      msg.innerHTML = `Dieser Code gehört zum Kurs <b>${esc(other.title)}</b>. <button type="button" class="btn teal" id="codeSwitch" style="margin-top:6px">Zu ${esc(other.title)} wechseln und laden</button>`;
+      const v = inp.value;
+      msg.querySelector("#codeSwitch").onclick = () => { try { localStorage.setItem("g_pendingcode", v); } catch(e){} setCourse(other.id); };
+      return false;
+    }
     msg.textContent = "✘ Dieser Code stimmt nicht. Prüfe jedes Zeichen genau."; return false;
   }
   function switchPlayer(btn){
@@ -9434,6 +9443,9 @@ const Game = (() => {
   return { stars, correct, wrong, miss, startEx, finishEx, resultHTML, homeHTML, openProfile, badgeInfo, loadFrom, switchPlayer, chip, mistakeWords, code, decode, load, reset, toast,
            get xp(){ return P.xp; }, get weekStreak(){ return P.weekStreak; }, get profile(){ return P; } };
 })();
+/* Spielstand-Code, der vor einem Kurswechsel eingegeben wurde, jetzt laden */
+try { const pc = localStorage.getItem("g_pendingcode");
+  if (pc){ localStorage.removeItem("g_pendingcode"); if (Game.load(pc)) setTimeout(() => Game.toast("✔ Spielstand geladen!"), 900); } } catch(e){}
 function renderXP(pulse){
   const e = $("#xp"); if (!e) return;
   e.innerHTML = "⚡ " + Game.xp + " XP" + (Game.weekStreak > 1 ? " · 🔥" + Game.weekStreak : "");
