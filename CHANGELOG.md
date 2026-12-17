@@ -3,6 +3,11 @@
 Schema 1.X.Y: X steigt bei neuen Funktionen oder Kursen, Y bei Korrekturen.
 Vokabeltrainer und Lehrkraft-Zentrale tragen immer dieselbe Versionsnummer und sollten gemeinsam hochgeladen werden.
 
+## 1.8.2 – 17.12.2026
+
+- „Kurs wechseln“ steht jetzt als großer Knopf oben links neben dem Kurskürzel
+- Kurswahl fragt „Für was übst du?“
+
 ## 1.8.1 – 17.12.2026
 
 - Spielstand-Code aus einem anderen Kurs: Die App erkennt den Kurs und bietet an, dorthin zu wechseln und den Code zu laden
