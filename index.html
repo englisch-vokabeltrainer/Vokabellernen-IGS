@@ -7922,6 +7922,12 @@ function confetti(){
    Schema 1.X.Y: X = neue Funktionen oder Kurse, Y = Korrekturen.
    ========================================================= */
 const CHANGELOG = [
+  { v: "1.9.2", d: "17.12.2026", items: [
+    "Wortpaare nutzen nur Wörter, die bis zur gewählten Unit schon vorkamen (auch aus früheren Bänden) – keine unbekannten Wörter mehr aus der Zusatzliste",
+    "AE/BE erst, wenn amerikanische Wörter im Buch dran waren (Englisch 6, Unit 4); vorher Hinweis mit Schloss",
+    "Wortpaare ohne „to“ vor Verben, damit man nicht nach der Form zuordnen kann",
+    "Zuordnen mit zusätzlichen Ablenkwörtern – das letzte Paar ergibt sich nicht mehr von selbst",
+    "Neue Aufgaben: Gegenteil/gleiche Bedeutung auswählen, Gegenteil oder gleiche Bedeutung erkennen, Wortfamilie mit ähnlich aussehenden Ablenkwörtern" ] },
   { v: "1.9.1", d: "17.12.2026", items: [
     "Englisch: Grammatik wird nur geübt, wenn sie bis zur gewählten Unit/Station schon dran war (z. B. Irregular verbs erst ab dem Simple past)",
     "Wortformen fragt nur bekannte Formen ab (he/she/it, Simple past, -ing, Past participle, Steigerung, Adverbien)",
@@ -8214,7 +8220,7 @@ function exAvailable(id){
   if (exLock(id)) return false;
   const ws = words();
   if (id === "grammar"){ const u = unitById(S.unit); if (!u || !COURSE.grammar) return false; const sts = selIds().length ? u.stations.filter(s => selIds().includes(s.id)) : u.stations; const c = gramTopicsFor(u, sts); return c.length > 0 || gramReview(u, c).length > 0; }
-  if (id === "pairs") return true;
+  if (id === "pairs") return pickPairs(["anti", "syn", "fam"], 3).length >= 3;
   if (id === "irregular") return LANG === "en" && irrPool().length >= 5;
   if (id === "memory") return ws.length >= 2;
   if (id === "sort") return ["field", "type"].some(m => groupsFor(ws, m).keys.length >= 2);
@@ -8258,7 +8264,7 @@ function auswahl(){
           const lk = exLock(e.id);
           if (lk) return `<button class="exr locked" disabled><span class="ico" aria-hidden="true">🔒</span><span class="t">${e.t}<small>${esc(lk)}</small></span></button>`;
           if (!exAvailable(e.id)) return `<button class="exr" disabled><span class="ico" aria-hidden="true">${e.ico}</span><span class="t">${e.t}<small>${e.id === "mistakes" ? "Keine Fehlerwörter in dieser Auswahl 👍" : "Zu wenige passende Wörter. " + moreHint()}</small></span></button>`;
-          return `<button class="exr ${e.id === rec ? "rec" : ""}" data-e="${e.id}"><span class="ico" aria-hidden="true">${e.ico}</span><span class="t">${e.t}<small>${e.d}</small></span>${e.id === rec ? '<span class="nexttag">Als Nächstes</span>' : ""}${stars(r?.best)}</button>`; }).join("")}</div>
+          return `<button class="exr ${e.id === rec ? "rec" : ""}" data-e="${e.id}"><span class="ico" aria-hidden="true">${e.ico}</span><span class="t">${e.t}<small>${e.d}${e.id === "pairs" && LANG === "en" && !pickPairs(["aebe"], 1).length ? ` · 🔒 AE/BE ab ${esc(aebeWhere())}` : ""}</small></span>${e.id === rec ? '<span class="nexttag">Als Nächstes</span>' : ""}${stars(r?.best)}</button>`; }).join("")}</div>
       </div>
     </div></div>`;
   app.querySelectorAll(".ucard").forEach(b => b.onclick = () => { S.unit = b.dataset.u; S.station = "all"; save(); auswahl(); });
@@ -8823,42 +8829,101 @@ function relationsFrom(ws){
     if ((m = n.match(/^([^!=↔→:]+?)\s*↔\s*([^,;]+)$/))) out.push({ a: m[1].trim(), b: m[2].trim(), kind: "anti" });
     else if ((m = n.match(/^([^!=↔→:]+?)\s*→\s*([^,;]+)/))) out.push({ a: m[1].trim(), b: m[2].trim(), kind: "fam" });
     else if ((m = n.match(/^([^!=↔→:+]+?)\s*=\s*([^,;]+)/)) && !/^I /.test(n) && !/\d/.test(n) && !/\+/.test(n) && m[2].trim().split(" ").length <= 3 && !/^(a|when|without|not)\b| than /.test(m[2].trim())) out.push({ a: m[1].trim(), b: m[2].trim(), kind: "syn" });
-    if ((m = n.match(/^AE: ([^–=]+?) – BE: ([^,;=·]+)/)) && !/=/.test(n)) out.push({ a: m[1].trim(), b: m[2].trim(), kind: "aebe" });
+    if ((m = n.match(/^!?\s*AE: ([^–=]+?) – BE: ([^,;=·]+)/)) && !/=/.test(n)) out.push({ a: m[1].trim(), b: m[2].trim(), kind: "aebe" });
   });
   return out;
 }
 function deOf(en){
   const k = norm(en);
   for (const u of units()) for (const s of u.stations) for (const w of s.words) if (norm(firstVariant(w.en)) === k) return w.de;
+  const kw = knownVocab().find(k); if (kw) return kw.de;
   const r = REL_BANK.find(r => norm(r[0]) === k) || REL_BANK.find(r => norm(r[2]) === k);
   return r ? (norm(r[0]) === k ? r[1] : r[3]) : "";
 }
+/* ---------- Bekannter Wortschatz: frühere Bände derselben Sprache + aktueller Band bis zur gewählten Unit/Station ---------- */
+const PARSED = {};
+function courseUnits(id){ if (id === COURSE.id) return units(); if (!PARSED[id]) PARSED[id] = parseVocab(VOCAB[id] || "").units; return PARSED[id]; }
+let KNOWN_CACHE = null;
+function knownVocab(){
+  const key = [S.unit, S.station].join("|");
+  if (KNOWN_CACHE && KNOWN_CACHE.key === key) return KNOWN_CACHE;
+  const same = COURSES.filter(c => c.lang === LANG), ci = same.findIndex(c => c.id === COURSE.id);
+  const list = same.slice(0, Math.max(0, ci)).flatMap(c => courseUnits(c.id).flatMap(u => u.stations.flatMap(s => s.words || [])));
+  const us = units(), ui = us.findIndex(u => u.id === S.unit);
+  us.slice(0, Math.max(0, ui)).forEach(u => u.stations.forEach(s => list.push(...(s.words || []))));
+  const u = us[ui];
+  if (u){
+    const sel = selIds().length ? u.stations.filter(s => selIds().includes(s.id)) : u.stations;
+    const maxI = Math.max(-1, ...sel.map(s => u.stations.indexOf(s)));
+    u.stations.forEach((s, i) => { if (i <= maxI) list.push(...(s.words || [])); });
+  }
+  const map = new Map(), de = new Set();
+  list.forEach(w => String(w.de || "").split(/\s*[;,]\s*/).forEach(x => { const k = norm(x.replace(/\(.*?\)/g, "")); if (k) de.add(k); }));
+  list.forEach(w => variants(w.en).forEach(v => { const k = norm(v); if (k && !map.has(k)) map.set(k, w); }));
+  KNOWN_CACHE = { key, words: list, de, find: t => { for (const v of variants(t)){ const w = map.get(norm(v)); if (w) return w; } return null; },
+    has(t){ return !!this.find(t); } };
+  return KNOWN_CACHE;
+}
+const pShow = t => LANG === "en" ? String(t).replace(/^to\s+/i, "") : String(t);
+function pType(t){ const w = knownVocab().find(t); return w ? w.type : (LANG === "en" && /^to\s/i.test(t) ? "v" : null); }
+/* Ablenkwörter: bekannt, gleiche Wortart, nicht Teil der Aufgabe; optional bevorzugt mit gleichem Anfang */
+function pDistract(target, avoid, n, sameStart){
+  const ty = pType(target), bad = new Set(avoid.map(x => norm(pShow(x))));
+  /* Wortfamilie: nichts, was mit denselben 4 Buchstaben beginnt wie Stamm oder Lösung (sonst gäbe es zwei richtige Antworten) */
+  const stems = sameStart ? [sameStart, target].map(x => norm(pShow(x)).slice(0, 4)) : [];
+  let pool = shuffle(knownVocab().words).map(w => firstVariant(w.en)).filter(x => x && !/[.!?]/.test(x) && x.split(" ").length <= 3);
+  pool = pool.filter(x => { const k = norm(pShow(x)); return !bad.has(k) && !stems.some(st => k.startsWith(st) || k.includes(" " + st)); });
+  const typed = ty ? pool.filter(x => pType(x) === ty) : pool;
+  let cand = typed.length >= n ? typed : pool;
+  if (sameStart){ const p3 = norm(pShow(sameStart)).slice(0, 3), p2 = p3.slice(0, 2);
+    cand = [...cand.filter(x => norm(pShow(x)).startsWith(p3)), ...cand.filter(x => norm(pShow(x)).startsWith(p2)), ...cand]; }
+  const out = [], seen = new Set();
+  for (const x of cand){ const k = norm(pShow(x)); if (seen.has(k)) continue; seen.add(k); out.push(x); if (out.length >= n) break; }
+  return out;
+}
 function pickPairs(kinds, n){
-  const fromSel = relationsFrom(words()), fromUnit = relationsFrom(unitById(S.unit).stations.flatMap(s => s.words));
-  const bank = REL_BANK.map(r => ({ a: r[0], b: r[2], kind: r[4], bank: true }));
+  const K = knownVocab();
+  /* Notiz-Paare: mindestens ein Wort bekannt, Partner nicht nur die deutsche Übersetzung („on Tuesdays = dienstags“) */
+  const ok = p => (K.has(p.a) || K.has(p.b)) && !(K.de.has(norm(p.b)) && !K.has(p.b));
+  const fromSel = relationsFrom(words()).filter(ok), fromKnown = relationsFrom(K.words).filter(ok);
+  const bank = REL_BANK.map(r => ({ a: r[0], b: r[2], kind: r[4], bank: true })).filter(p => K.has(p.a) && K.has(p.b));
   const used = new Set(), out = [];
-  for (const src of [shuffle(fromSel), shuffle(fromUnit), shuffle(bank)]){
+  for (const src of [shuffle(fromSel), shuffle(fromKnown), shuffle(bank)]){
     for (const p of src){
       if (out.length >= n) break;
       if (!kinds.includes(p.kind)) continue;
-      const ka = norm(p.a), kb = norm(p.b);
+      const ka = norm(pShow(p.a)), kb = norm(pShow(p.b));
       if (used.has(ka) || used.has(kb) || ka === kb) continue;
       used.add(ka); used.add(kb); out.push(p);
     }
   }
   return shuffle(out);
 }
-function matchStep(pairs, title, showKind, showDe){
+/* Wo kommen AE/BE-Paare zum ersten Mal vor? Erst im aktuellen Band (Unit für Unit), dann in späteren Bänden */
+function aebeWhere(){
+  const old = { unit: S.unit, station: S.station }, us = units(), ui = us.findIndex(u => u.id === S.unit);
+  try { for (const u of us.slice(ui + 1)){ S.unit = u.id; S.station = "all"; KNOWN_CACHE = null; if (pickPairs(["aebe"], 1).length) return unitParts(u.name)[0] || u.name; } }
+  finally { Object.assign(S, old); KNOWN_CACHE = null; }
+  const same = COURSES.filter(c => c.lang === "en"), ci = same.findIndex(c => c.id === COURSE.id);
+  for (const c of same.slice(ci + 1)) for (const u of courseUnits(c.id))
+    if (relationsFrom(u.stations.flatMap(s => s.words || [])).some(p => p.kind === "aebe")) return c.title + ", " + (unitParts(u.name)[0] || u.name);
+  return "später";
+}
+function matchStep(pairs, title, showKind, showDe, extra = 0){
   return { w: pairs.length, run: E => {
-    const st = E.st, right = shuffle(pairs.map((p, i) => ({ t: p.b, i })));
+    const st = E.st;
+    const dis = [], avoid = pairs.flatMap(p => [p.a, p.b]);
+    shuffle(pairs).slice(0, extra).forEach(p => { const d = pDistract(p.b, [...avoid, ...dis], 1)[0]; if (d) dis.push(d); });
+    const right = shuffle([...pairs.map((p, i) => ({ t: p.b, i })), ...dis.map((t, k) => ({ t, i: -1 - k }))]);
     const cols = ["#ffe3d6", "#d8f3ee", "#e1ebff", "#efe3fb", "#fff1c2", "#e3f5e6", "#fde2e7"];
     const de = t => showDe ? `<small>${esc(deOf(t))}</small>` : "";
     st.innerHTML = `<p class="muted" style="text-align:center;font-weight:700">${title}</p>
-      <div class="match"><div class="mcol">${pairs.map((p, i) => `<button class="wchip ml" data-i="${i}">${showKind ? `<span class="ksym">${KIND[p.kind].sym}</span> ` : ""}${esc(p.a)}${de(p.a)}</button>`).join("")}</div>
-      <div class="mcol">${right.map(r => `<button class="wchip mr" data-i="${r.i}">${esc(r.t)}${de(r.t)}</button>`).join("")}</div></div>
+      ${dis.length ? `<p class="muted" style="text-align:center;font-size:15px;margin-top:-6px">Achtung: Rechts ${dis.length === 1 ? "passt ein Wort" : "passen " + dis.length + " Wörter"} zu keinem Wort.</p>` : ""}
+      <div class="match"><div class="mcol">${pairs.map((p, i) => `<button class="wchip ml" data-i="${i}">${showKind ? `<span class="ksym">${KIND[p.kind].sym}</span> ` : ""}${esc(pShow(p.a))}${de(p.a)}</button>`).join("")}</div>
+      <div class="mcol">${right.map(r => `<button class="wchip mr" data-i="${r.i}">${esc(pShow(r.t))}${de(r.t)}</button>`).join("")}</div></div>
       <div class="fb" id="fb" style="text-align:center"></div>`;
     let sel = null, left = pairs.length; const miss = new Set();
-    st.querySelectorAll(".ml").forEach(b => b.onclick = () => { if (b.disabled) return; st.querySelectorAll(".ml").forEach(x => x.classList.remove("sel")); sel = b; b.classList.add("sel"); speak(pairs[b.dataset.i].a); });
+    st.querySelectorAll(".ml").forEach(b => b.onclick = () => { if (b.disabled) return; st.querySelectorAll(".ml").forEach(x => x.classList.remove("sel")); sel = b; b.classList.add("sel"); speak(pShow(pairs[b.dataset.i].a)); });
     st.querySelectorAll(".mr").forEach(b => b.onclick = () => {
       if (b.disabled) return;
       if (!sel){ $("#fb").className = "fb meh"; $("#fb").textContent = "Tippe zuerst ein Wort in der linken Spalte an."; return; }
@@ -8866,37 +8931,66 @@ function matchStep(pairs, title, showKind, showDe){
       if (+b.dataset.i === i){
         beep(true); const c = cols[i % cols.length];
         [sel, b].forEach(x => { x.disabled = true; x.classList.remove("sel"); x.classList.add("placed"); x.style.background = c; x.style.borderColor = c; });
-        speak(pairs[i].b);
+        speak(pShow(pairs[i].b));
         if (!miss.has(i)){ E.award(1); Game.correct(null, true, 8); }
-        $("#fb").className = "fb good"; $("#fb").textContent = `${pairs[i].a} ${KIND[pairs[i].kind].sym} ${pairs[i].b}  (${KIND[pairs[i].kind].lab})`;
-        sel = null; if (--left === 0) setTimeout(E.next, 1300);
+        $("#fb").className = "fb good"; $("#fb").textContent = `${pShow(pairs[i].a)} ${KIND[pairs[i].kind].sym} ${pShow(pairs[i].b)}  (${KIND[pairs[i].kind].lab})`;
+        sel = null;
+        if (--left === 0){ st.querySelectorAll(".mr:not(:disabled)").forEach(x => { x.disabled = true; x.style.opacity = ".45"; }); setTimeout(E.next, 1300); }
       } else { beep(false); Game.miss(); miss.add(i); b.classList.add("shake", "oops"); setTimeout(() => b.classList.remove("shake", "oops"), 400); }
     });
   }};
 }
+/* Bedeutung auswählen: Gegenteil bzw. gleiche Bedeutung zu einem Wort */
+function pChoiceStep(p, nOpt, showDe){
+  return { run: E => {
+    const q = p.kind === "anti" ? "Was ist das <b>Gegenteil</b> von" : p.kind === "syn" ? "Welches Wort bedeutet <b>dasselbe</b> wie" : "Welches Wort ist das <b>britische</b> Wort für";
+    const opts = shuffle([pShow(p.b), ...pDistract(p.b, [p.a, p.b], nOpt - 1).map(pShow)]);
+    E.choice(`<p class="muted">${q} …</p><div class="prompt">${esc(pShow(p.a))} ${sayBtn(pShow(p.a))}</div>${showDe && deOf(p.a) ? `<p class="muted" style="margin:2px 0">(${esc(deOf(p.a))})</p>` : ""}`,
+      opts, pShow(p.b), () => speak(pShow(p.b)));
+  }};
+}
+/* Beziehung erkennen: Gegenteil oder gleiche Bedeutung (ohne Formhinweis) */
+function pRelStep(p, kinds){
+  const lab = k => `${KIND[k].sym} ${KIND[k].lab}`;
+  return { run: E => E.choice(`<p class="muted">Wie hängen die Wörter zusammen?</p><div class="prompt">${esc(pShow(p.a))} &nbsp;?&nbsp; ${esc(pShow(p.b))}</div>`,
+    kinds.map(lab), lab(p.kind)) };
+}
+/* Wortfamilie: deutsche Bedeutung als Hinweis, Ablenkwörter sehen ähnlich aus */
+function pFamStep(p, typing){
+  return { run: E => {
+    const de = deOf(p.b), head = `<p class="muted">Welches Wort gehört zur Wortfamilie von …</p><div class="prompt">${esc(pShow(p.a))}</div>${de ? `<p class="muted" style="margin:2px 0">Es bedeutet: <b>${esc(de)}</b></p>` : ""}`;
+    if (typing) E.typing(head, pShow(p.b), letterHint(pShow(p.b).slice(0, 1)), () => speak(pShow(p.b)));
+    else E.choice(head, shuffle([pShow(p.b), ...pDistract(p.b, [p.a, p.b], 3, p.a).map(pShow)]), pShow(p.b), () => speak(pShow(p.b)));
+  }};
+}
 function pairs(){
-  const lv = S.level; let steps = [];
+  const lv = S.level, en = LANG === "en"; let steps = [];
+  const take = (kinds, n) => pickPairs(kinds, n);
   if (lv === "b"){
-    let p = pickPairs(["anti"], 4); if (p.length < 4) p = pickPairs(["anti", "syn"], 4);
-    steps.push(matchStep(p, "↔ Finde die Gegenteile!", false, true));
+    let p = take(["anti"], 4); if (p.length < 3) p = take(["anti", "syn"], 4);
+    if (p.length >= 2) steps.push(matchStep(p, "↔ Finde die Gegenteile!", false, true, p.length >= 3 ? 1 : 0));
+    take(["anti"], 3).forEach(x => steps.push(pChoiceStep(x, 3, true)));
   } else if (lv === "1"){
-    steps.push(matchStep(pickPairs(["anti"], 5), "↔ Finde die Gegenteile!", false, false));
-    steps.push(matchStep(pickPairs(["syn", "fam"], 5), "= gleiche Bedeutung · → Wortfamilie: Was gehört zusammen?", true, false));
-    if (LANG === "en") steps.push(matchStep(pickPairs(["aebe"], 5), "AE/BE: Welches amerikanische Wort passt zum britischen?", false, false));
+    const a = take(["anti"], 5); if (a.length >= 3) steps.push(matchStep(a, "↔ Finde die Gegenteile!", false, false, 2));
+    take(["anti", "syn"], 3).forEach(x => steps.push(pChoiceStep(x, 4, false)));
+    const rel = take(["anti", "syn"], 2); if (rel.some(x => x.kind === "syn")) rel.forEach(x => steps.push(pRelStep(x, ["anti", "syn"])));
+    take(["fam"], 2).forEach(x => steps.push(pFamStep(x, false)));
+    if (en){ const ae = take(["aebe"], 5);
+      if (ae.length >= 3) steps.push(matchStep(ae, "AE/BE: Welches amerikanische Wort passt zum britischen?", false, false, 1));
+      else ae.forEach(x => steps.push(pChoiceStep(x, 3, true))); }
   } else {
-    const all = pickPairs(LANG === "en" ? ["anti", "syn", "fam", "aebe"] : ["anti", "syn", "fam"], 12);
-    steps.push(matchStep(all.slice(0, 6), "Was gehört zusammen? Gegenteil, gleiche Bedeutung oder Wortfamilie", false, false));
-    all.slice(6, 9).forEach(p => steps.push({ run: E => {
-      E.choice(`<p class="muted">Wie hängen die Wörter zusammen?</p><div class="prompt">${esc(p.a)} &nbsp;?&nbsp; ${esc(p.b)}</div>`,
-        ["↔ Gegenteil", "= gleiche Bedeutung", "→ Wortfamilie", ...(LANG === "en" ? ["AE/BE amerikanisch / britisch"] : [])], `${KIND[p.kind].sym} ${KIND[p.kind].lab}`);
+    const kinds = en ? ["anti", "syn", "fam", "aebe"] : ["anti", "syn", "fam"];
+    const all = take(kinds, 6); if (all.length >= 3) steps.push(matchStep(all, "Was gehört zusammen? Gegenteil, gleiche Bedeutung, Wortfamilie" + (all.some(x => x.kind === "aebe") ? " oder AE/BE" : ""), false, false, 2));
+    const ks = kinds.filter(k => take([k], 1).length);
+    take(ks, 3).forEach(x => steps.push(pRelStep(x, ks)));
+    take(["anti"], 3).forEach(p => steps.push({ run: E => {
+      E.typing(`<p class="muted">Schreibe das Gegenteil.</p><div class="prompt">${esc(pShow(p.a))} ↔ ?</div>`, p.b, "", () => speak(pShow(p.b)));
     }}));
-    const anti = pickPairs(["anti"], 3);
-    anti.forEach(p => steps.push({ run: E => {
-      E.typing(`<p class="muted">Schreibe das Gegenteil.</p><div class="prompt">${esc(p.a)} ↔ ?</div>`, p.b, "", () => speak(p.b));
-    }}));
+    take(["fam"], 2).forEach(x => steps.push(pFamStep(x, true)));
   }
   steps = steps.filter(s => s.w !== 0);
-  const st = frame("🔗 Wortpaare", "Tippe links ein Wort an und dann rechts das passende Wort.", "Match the words: opposites, same meaning, word families.");
+  if (!steps.length) return noTasks("🔗 Wortpaare");
+  const st = frame("🔗 Wortpaare", "Lies genau: Welche Wörter gehören zusammen?", "Match the words: opposites, same meaning, word families.");
   quiz(st, steps, "pairs").start();
 }
 

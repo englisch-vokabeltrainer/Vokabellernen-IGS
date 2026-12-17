@@ -3,6 +3,13 @@
 Schema 1.X.Y: X steigt bei neuen Funktionen oder Kursen, Y bei Korrekturen.
 Vokabeltrainer und Lehrkraft-Zentrale tragen immer dieselbe Versionsnummer und sollten gemeinsam hochgeladen werden.
 
+## 1.9.2 – 17.12.2026
+- Wortpaare nutzen nur Wörter, die bis zur gewählten Unit schon vorkamen (auch aus früheren Bänden) – keine unbekannten Wörter mehr aus der Zusatzliste
+- AE/BE erst, wenn amerikanische Wörter im Buch dran waren (Englisch 6, Unit 4); vorher Hinweis mit Schloss
+- Wortpaare ohne „to“ vor Verben, damit man nicht nach der Form zuordnen kann
+- Zuordnen mit zusätzlichen Ablenkwörtern – das letzte Paar ergibt sich nicht mehr von selbst
+- Neue Aufgaben: Gegenteil/gleiche Bedeutung auswählen, Gegenteil oder gleiche Bedeutung erkennen, Wortfamilie mit ähnlich aussehenden Ablenkwörtern
+
 ## 1.9.1 – 17.12.2026
 - Englisch: Grammatik wird nur geübt, wenn sie bis zur gewählten Unit/Station schon dran war (z. B. Irregular verbs erst ab dem Simple past)
 - Wortformen fragt nur bekannte Formen ab (he/she/it, Simple past, -ing, Past participle, Steigerung, Adverbien)
