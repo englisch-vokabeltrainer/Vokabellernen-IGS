@@ -378,6 +378,85 @@ body.dark #listView .lv-head{position:static!important;background:none!important
   .cert table{font-size:13px} .cert td{padding:2px 6px}
   .cert .sig{gap:12px;margin:0}
 }
+
+/* ---------- 1.9: Startseite, Auswahl, Fokus-Modus ---------- */
+body.wide main{max-width:1180px}
+.avatar{width:48px;height:48px;border-radius:50%;border:0;background:var(--teal);color:#fff;font-size:20px;font-weight:900;flex:none;cursor:pointer}
+header .xp{min-height:44px;font-size:16px;padding:6px 14px}
+.linkbtn{font-size:16px;min-height:44px}
+.hgrid,.agrid{display:grid;gap:20px 28px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.hgrid,.agrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.hcol{display:flex;flex-direction:column;gap:18px;min-width:0}
+.hero{display:flex;flex-direction:column;gap:14px;padding:24px}
+.hero h1{margin:0;font-size:36px}
+.hnext{margin:0;font-size:19px;font-weight:700;line-height:1.5}
+.btn.huge{font-size:28px;padding:20px 24px;border-radius:20px;box-shadow:0 6px 0 var(--pri-d);width:100%}
+.hgoal{display:flex;align-items:center;gap:12px;font-weight:800;font-size:16px;flex-wrap:wrap}.hgoal .progress{min-width:120px}
+.hbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.hbtn{min-height:118px;border-radius:20px;border:2px solid var(--line);background:var(--card);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:800;font-size:18px;box-shadow:var(--shadow);padding:10px;text-align:center}
+.hbtn .hi{font-size:32px;line-height:1.1}
+.hbtn small{font-size:14px;color:var(--muted);font-weight:700}
+.hbtn:disabled{opacity:.55;cursor:default;box-shadow:none}
+.journey{padding:20px 22px}
+.jh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.jh h2{margin:0}.jh small{display:block;font-size:15px;color:var(--muted);font-weight:700}
+.jh .linkbtn{font-size:17px;font-weight:800;color:var(--teal)}
+.jpath{display:flex;flex-wrap:wrap;gap:12px 4px;justify-content:space-around;margin-top:14px}
+.jnode{background:none;border:0;font:inherit;color:inherit;display:flex;flex-direction:column;align-items:center;gap:4px;width:92px;cursor:pointer;padding:4px}
+.jdot{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:900;background:var(--card);border:4px solid var(--line);color:var(--muted)}
+.jnode.s1 .jdot,.jnode.s2 .jdot{border-color:var(--teal);color:var(--ink)}
+.jnode.s3 .jdot{background:var(--teal);border-color:var(--teal);color:#fff}
+.jnode.cur .jdot{background:var(--pri);border-color:var(--pri);color:#fff;box-shadow:0 0 0 6px rgba(255,107,61,.25)}
+.jname{font-size:14px;font-weight:700;text-align:center;line-height:1.2}
+.jstars{font-size:15px;color:#d99a00;letter-spacing:1px;white-space:nowrap}
+.nbadge{display:flex;align-items:center;gap:16px;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.nbi{width:60px;height:60px;border-radius:18px;background:#fff1c7;display:grid;place-items:center;font-size:32px;flex:none}
+.nbt{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}.nbt .progress{display:block;flex:none;width:100%;height:12px;min-width:0}.nbt small{color:var(--muted);font-size:14px}
+.hfoot{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px;margin-top:22px}
+.askname{display:flex;flex-direction:column;gap:6px;font-weight:800}.askname .typein{max-width:260px;font-size:22px;padding:8px 14px}
+.selhead{align-items:center;margin-bottom:4px}.selhead h1{margin:0}
+.iconbtn{width:52px;height:52px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:24px;font-weight:900;flex:none}
+.ugrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.ucard{min-height:84px;border-radius:18px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:10px 12px;text-align:left;display:flex;flex-direction:column;gap:3px;font:inherit}
+.ucard small{font-size:13px;font-weight:800;color:var(--muted)}.ucard b{font-size:16px;line-height:1.2}
+.ucard.on{border:3px solid var(--pri);background:#fff1eb;padding:9px 11px}
+.lgrid{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.lvl .tag{font-size:20px}
+.lvl .lold{float:right;font-size:12px;color:var(--muted);font-weight:700}
+.lvl .lsub{display:block;font-size:14px;color:var(--muted);font-weight:700}
+.lvl .lex{display:block;margin-top:6px;font-size:14px;font-weight:800;background:var(--bg);border-radius:10px;padding:5px 8px;color:var(--ink)}
+.exlist{display:flex;flex-direction:column;gap:10px}
+.exr{display:flex;align-items:center;gap:14px;min-height:64px;border-radius:18px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px;text-align:left;font:inherit;box-shadow:var(--shadow)}
+.exr .ico{font-size:28px;width:44px;text-align:center;flex:none}
+.exr .t{flex:1;font-weight:800;font-size:18px;min-width:0}.exr .t small{display:block;font-weight:600;font-size:14px;color:var(--muted)}
+.exr.rec{border:3px solid var(--pri);padding:9px 15px}
+.nexttag{background:#c2441a;color:#fff;font-size:13px;font-weight:900;border-radius:10px;padding:4px 10px;white-space:nowrap}
+.exr .stars{font-size:16px;white-space:nowrap}
+.exr:disabled{opacity:.55;box-shadow:none;cursor:default}
+.exr.locked{opacity:.8;border-style:dashed;background:transparent}.exr.locked small{color:var(--ink)}
+body.focus header{display:none}
+body.focus main{padding-top:10px}
+.fbar{position:sticky;top:0;z-index:4;background:var(--bg);padding:8px 0;margin-bottom:6px;flex-wrap:nowrap}
+.xbtn{width:48px;height:48px;flex:none;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--muted);font-size:22px;font-weight:900;display:grid;place-items:center;cursor:pointer}
+.fbar .progress{min-width:0;height:18px}
+.fhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 8px}.fhead h2{margin:0}
+.instr{display:flex;align-items:center;gap:12px}.instr .sayde{flex:none}
+body.focus .typein{font-size:30px;padding:14px 18px;max-width:520px}
+.btn.chk{font-size:22px;padding:14px 40px;min-width:220px}
+body.focus .btn.chk{font-size:24px;padding:16px 44px}
+body.focus .opt{font-size:23px;min-height:64px}
+.fb.good,.fb.bad,.fb.meh{border-radius:16px;padding:10px 14px;border:3px solid}
+.fb.good{background:#e3f6ea;border-color:var(--basis)} .fb.bad{background:#fdecea;border-color:var(--verb)} .fb.meh{background:#fff4d6;border-color:#e0a100}
+body.dark .fb.good{background:#0f3a2e} body.dark .fb.bad{background:#3b1520} body.dark .fb.meh{background:#3a2e0a}
+body.dark .ucard.on{background:#3a1f16} body.dark .nbi{background:#2a3352}
+@media (orientation:landscape) and (min-width:900px){
+  body.focus .tw{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+  body.focus .tw .tq{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:12px 18px}
+  body.focus .tw .ta>div:first-child{margin-top:0!important}
+  body.focus .tw .opts{margin-top:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.focus .tw .fb{margin:10px 0}
+  body.focus .instr{margin-bottom:10px;padding:6px 12px}
+}
+@media (max-width:640px){.hbtns{grid-template-columns:1fr}.hbtn{min-height:72px;flex-direction:row;gap:12px}.lgrid{grid-template-columns:1fr}.hero h1{font-size:30px}}
 </style>
 <script>
 /* Besucherzählung mit GoatCounter: keine Cookies, nur der Seitenpfad (ohne Test-Codes) */
@@ -388,13 +467,11 @@ if (!window.VT_SERVER){ window.goatcounter = { path: function(){ return location
 </head>
 <body>
 <header>
-  <div class="logo" id="logo" onclick="chooseCourse()" style="cursor:pointer" title="Kurs wechseln"><div class="mark" id="cMark">V</div><div>Vokabeltrainer<small id="cSub">Kurs wählen</small></div></div>
+  <div class="logo" id="logo" onclick="chooseCourse()" style="cursor:pointer" title="Kurs wechseln"><div class="mark" id="cMark">V</div><div><span id="cTitle">Vokabeltrainer</span><small id="cSub">Kurs wählen</small></div></div>
   <button class="cswitch" id="cSwitch" onclick="chooseCourse()" hidden>⇄ Kurs wechseln</button>
-  <button class="xp" id="xp" onclick="Game.chip()" title="Deine XP, Abzeichen und dein Spielstand-Code">⚡ 0 XP</button>
   <div class="spacer"></div>
-  <label class="namebox">👤 <input id="nameIn" placeholder="Dein Vorname" maxlength="30" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></label>
-  <button class="linkbtn" onclick="soundTest()">🔊 Ton-Test</button>
-  <button class="linkbtn" id="teacherBtn">Lehrkraft</button>
+  <button class="xp" id="xp" onclick="Game.openProfile()" title="Deine XP, Abzeichen und dein Spielstand-Code">⚡ 0 XP</button>
+  <button class="avatar" id="avatar" onclick="Game.openProfile()" aria-label="Mein Profil">👤</button>
 </header>
 <main id="app"></main>
 
@@ -418,7 +495,7 @@ if (!window.VT_SERVER){ window.goatcounter = { path: function(){ return location
     <button class="btn" id="closeTeacher">Schließen</button>
   </div>
 </div></div>
-<div class="modal" id="profileModal"><div class="card"><h2>⚡ Mein Fortschritt</h2><div id="profileBody"></div></div></div>
+<div class="modal" id="profileModal"><div class="card"><div class="row"><h2 style="margin:0">Mein Profil</h2><div class="spacer"></div><button class="xbtn" onclick="$('#profileModal').classList.remove('show')" aria-label="Schließen">✕</button></div><label class="namebox" style="margin:12px 0;max-width:340px">👤 <input id="nameIn" placeholder="Dein Vorname" maxlength="30" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></label><div id="profileBody"></div></div></div>
 <div class="modal" id="qrModal"><div class="card" id="qrBody"></div></div>
 <div class="modal" id="soundModal"><div class="card">
   <h2>🔊 Ton-Test</h2>
@@ -7703,9 +7780,11 @@ function words(){
   return st.flatMap(s => s.words || []).filter(w => !S.core || w.core).filter(w => { const k = w.en + "|" + w.de; if (seen.has(k)) return false; seen.add(k); return true; });
 }
 const LEVELS = {
-  b: { tag:"Basis", short:"#", cls:"l-b", txt:"Erkennen und auswählen – mit Hilfen und deutschen Tipps." },
-  1: { tag:"★", short:"★", cls:"l-1", txt:"Grundlegendes Niveau: auswählen, umformen, mit Hilfe schreiben." },
-  2: { tag:"★★", short:"★★", cls:"l-2", txt:"Erweitertes Niveau: frei schreiben, Regeln anwenden, Sätze bilden." }
+  b: { tag:"Leicht", old:"Basis", short:"#", cls:"l-b", txt:"Antippen und auswählen",
+       ex: "Hund → " + ({ en: "dog · cat · cow", es: "perro · gato · vaca", fr: "chien · chat · vache" }[LANG] || "dog · cat · cow") },
+  1: { tag:"Mittel", old:"★", short:"★", cls:"l-1", txt:"Schreiben mit Hilfe",
+       ex: "Hund → " + ({ en: "d _ _", es: "p _ _ _ _", fr: "c _ _ _ _ _" }[LANG] || "d _ _") },
+  2: { tag:"Profi", old:"★★", short:"★★", cls:"l-2", txt:"Frei schreiben, Sätze bilden", ex: "Hund → _ _ _ _ _ ?" }
 };
 const TYPES = { n:{l:"Nomen",c:"n"}, v:{l:"Verb",c:"v"}, adj:{l:"Adjektiv",c:"adj"}, adv:{l:"Adverb",c:"adv"}, o:{l:"Sonstiges",c:"o"} };
 const tcls = w => (TYPES[w.type] || TYPES.o).c;
@@ -7843,6 +7922,20 @@ function confetti(){
    Schema 1.X.Y: X = neue Funktionen oder Kurse, Y = Korrekturen.
    ========================================================= */
 const CHANGELOG = [
+  { v: "1.9.1", d: "17.12.2026", items: [
+    "Englisch: Grammatik wird nur geübt, wenn sie bis zur gewählten Unit/Station schon dran war (z. B. Irregular verbs erst ab dem Simple past)",
+    "Wortformen fragt nur bekannte Formen ab (he/she/it, Simple past, -ing, Past participle, Steigerung, Adverbien)",
+    "Irregular verbs: vor dem Present Perfect nur Simple-past-Formen",
+    "Noch nicht freigeschaltete Übungen erscheinen mit Schloss und dem Hinweis, ab wann es sie gibt" ] },
+  { v: "1.9.0", d: "17.12.2026", items: [
+    "Neue Startseite: Der große Knopf „Weiterlernen“ startet automatisch die passende Station und Übung",
+    "Startseite zeigt die Reise durch die aktuelle Unit, das Tagesziel und nur das nächste Abzeichen",
+    "„Selbst auswählen“: Units als große Karten, Niveaus Leicht / Mittel / Profi (= Basis / ★ / ★★) mit Beispiel, Übungen mit Empfehlung „Als Nächstes“",
+    "Fokus-Modus beim Üben: ohne Kopfzeile, großer ✕-Knopf mit Nachfrage, größere Eingabe und Knöpfe, deutliche Rückmeldung",
+    "iPad im Querformat: Aufgabe links, Antwort rechts – alles bleibt über der Bildschirmtastatur sichtbar",
+    "Anweisungen lassen sich vorlesen; die englische/spanische Unterzeile erscheint erst ab Niveau Mittel",
+    "Name, Spielstand-Code, Abzeichen und Aussehen (hell/dunkel) im Profil oben rechts; Ton-Test und Lehrkraft-Bereich in der Fußzeile",
+    "Fehlerwörter des ganzen Kurses direkt von der Startseite üben" ] },
   { v: "1.8.2", d: "17.12.2026", items: [
     "„Kurs wechseln“ steht jetzt als großer Knopf oben links neben dem Kurskürzel",
     "Kurswahl fragt „Für was übst du?“" ] },
@@ -7989,8 +8082,8 @@ function lernkarte(){
 }
 function mapGo(sid){
   const u = units().find(x => x.stations.some(s => s.id === sid)); if (!u) return;
-  S.unit = u.id; setStations([sid]); home();
-  const t = document.querySelector(".exgrid, #exList, .grid"); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
+  S.unit = u.id; setStations([sid]); auswahl();
+  const t = document.querySelector(".exlist"); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 const LERNKARTE_CSS = `
 .mapsum{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}.mapsum>div{flex:1;min-width:220px}
@@ -8013,6 +8106,51 @@ const LERNKARTE_CSS = `
 .pmap{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}`;
 
 document.head.insertAdjacentHTML("beforeend", "<style>" + VERSION_CSS + LERNKARTE_CSS + "</style>");
+/* =========================================================
+   1.9: STARTSEITE mit „Weiterlernen“, SELBST AUSWÄHLEN, FOKUS-MODUS
+   ========================================================= */
+const REC_ORDER = ["cards", "memory", "gaps", "sort", "pairs", "forms", "grammar", "irregular"];
+const HELLO = { en: "Hi", es: "¡Hola", fr: "Salut" };
+function renderAvatar(){ const a = document.getElementById("avatar"); if (a) a.textContent = S.name ? S.name.trim().charAt(0).toUpperCase() : "👤"; }
+function setName(v){ S.name = v; store.set(P_ + "name", v); const ni = $("#nameIn"); if (ni) ni.value = v; renderAvatar(); }
+function openTeacher(){ $("#teacher").classList.add("show"); }
+function speakDe(html){
+  if (!("speechSynthesis" in window)) return;
+  const t = plain(String(html).replace(/<[^>]+>/g, " ")).replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, "").replace(/\s+/g, " ").trim(); if (!t) return;
+  try { speechSynthesis.cancel(); } catch(e){}
+  setTimeout(() => { const u = new SpeechSynthesisUtterance(t); u.lang = "de-DE"; u.rate = .95;
+    const v = speechSynthesis.getVoices().find(x => /^de/i.test(x.lang)); if (v) u.voice = v; UTTER = u; speechSynthesis.speak(u); }, 150);
+}
+function allStations(){ return units().flatMap(u => u.stations.filter(s => (s.words || []).length).map(s => ({ u, s }))); }
+function withSel(unit, station, level, fn){
+  const old = { unit: S.unit, station: S.station, level: S.level };
+  S.unit = unit; S.station = station; S.level = level;
+  try { return fn(); } finally { Object.assign(S, old); }
+}
+function pickEx(score){
+  const av = REC_ORDER.filter(id => EXERCISES.some(e => e.id === id) && exAvailable(id));
+  return av.find(id => (score(id) || 0) < 70) || av.slice().sort((a, b) => (score(a) || 0) - (score(b) || 0))[0] || "cards";
+}
+/* Nächster Schritt: erste Station ab der aktuellen Auswahl mit weniger als 3 Sternen, dort die erste Übung unter 70 % */
+function nextStep(){
+  const list = allStations(); if (!list.length) return null;
+  const level = S.level || "1";
+  let start = list.findIndex(x => x.u.id === S.unit && (S.station === "all" || selIds()[0] === x.s.id));
+  if (start < 0) start = 0;
+  let pick = null;
+  for (let k = 0; k < list.length; k++){ const x = list[(start + k) % list.length]; if (Game.stars(x.s.id) < 3){ pick = x; break; } }
+  pick = pick || list[start];
+  const sid = pick.u.stations.length > 1 ? pick.s.id : "all";
+  const ex = withSel(pick.u.id, sid, level, () => { const sc = Game.stScores(pick.s.id); return pickEx(id => sc[id]); });
+  return { u: pick.u, s: pick.s, sid, level, ex };
+}
+function weiterlernen(){
+  const n = nextStep(); if (!n) return auswahl();
+  S.unit = n.u.id; S.station = n.sid; S.level = n.level;
+  store.set(P_ + "last", { unit: S.unit, station: S.station, level: S.level, core: S.core });
+  runEx(n.ex);
+}
+function unitParts(name){ const m = String(name).match(/^(.+?)\s+[–—-]\s+(.+)$/); return m ? [m[1], m[2]] : ["", name]; }
 function home(){
   if (typeof TST !== "undefined") TST = null;
   if (!HAS_CORE) S.core = false;
@@ -8020,40 +8158,50 @@ function home(){
   if (!unitById(S.unit)) { S.unit = us[0]?.id; S.station = "all"; }
   const u = unitById(S.unit);
   if (S.station !== "all") setStations(selIds().filter(id => u.stations.some(s => s.id === id)));
-  app.innerHTML = `
-    <h1>${COURSE.theme === "dark" ? "Hey" : "Hallo"}${S.name ? " " + esc(S.name) : ""}! ${LANG === "es" ? "¡Vamos! " : LANG === "fr" ? "C'est parti ! " : ""}Was übst du heute?</h1>
-    <p class="muted" style="margin-top:-6px">${esc(COURSE.title)} · ${esc(COURSE.book)} – wähle ${LANG === "es" ? "Unidad, Bloque" : LANG === "fr" ? "Unité, Étape" : "Unit, Station"} und Niveau.</p>
-    ${Game.homeHTML()}
-    <div class="card tstart"><div><b>📝 Test schreiben</b><br><span class="muted">Hast du einen Test-Code von deiner Lehrkraft?</span></div><button class="btn teal" onclick="testHome()">Test starten</button></div>
-    <div class="card">
-      <div class="step"><b>1</b> Wähle deine ${L.U}</div>
-      <select id="unitSel">${us.map(x => `<option value="${esc(x.id)}" ${x.id === S.unit ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select>
-      <div class="step"><b>2</b> Wähle eine oder mehrere ${L.Ss}</div>
-      <div class="row" id="stChips">
-        <button class="chip ${S.station === "all" ? "on" : ""}" data-s="all">Alle ${L.Ss}</button>
-        ${u.stations.map(s => `<button class="chip ${selIds().includes(s.id) ? "on" : ""}" data-s="${esc(s.id)}">${esc(s.name)}</button>`).join("")}
+  const n = nextStep(), g = Game.goal(), P = Game.profile;
+  const exT = n ? ((EXERCISES.find(e => e.id === n.ex) || {}).t || "") : "";
+  const ju = n ? n.u : u, up = unitParts(ju.name);
+  const sts = ju.stations.filter(s => (s.words || []).length);
+  const nm = Game.allMistakes().length;
+  const nb = Game.nextBadge();
+  const askName = !S.name && !window.VT_SERVER;
+  app.innerHTML = `<div id="homeScr" class="hgrid">
+    <div class="hcol">
+      <section class="card hero">
+        <h1>${HELLO[LANG] || "Hallo"}${S.name ? " " + esc(S.name) : ""}!</h1>
+        ${askName ? `<div class="askname"><label for="heroName">Wie heißt du?</label><div class="row"><input id="heroName" class="typein" maxlength="30" placeholder="Dein Vorname" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><button class="btn teal" id="heroNameOk">OK</button></div></div>` : ""}
+        ${n ? `<p class="hnext">Weiter geht's mit <b>${esc(n.s.name)}</b> <span class="muted">· ${esc(up[0] || up[1])}</span><br><span class="muted">${esc(exT)} · ${LEVELS[n.level].tag}</span></p>` : ""}
+        <button class="btn huge" id="goOn">▶&#xFE0E; Weiterlernen</button>
+        <div class="hgoal"><b>Tagesziel</b><div class="progress"><i style="width:${g.pct}%"></i></div><span>${g.cur} / ${g.max} XP${g.pct >= 100 ? " ✅" : ""}</span></div>
+      </section>
+      <div class="hbtns">
+        <button class="hbtn" id="hSel"><span class="hi" aria-hidden="true">🧩</span>Selbst auswählen</button>
+        <button class="hbtn" id="hMis" ${nm ? "" : "disabled"}><span class="hi" aria-hidden="true">🎯</span>Fehlerwörter<small>${nm ? nm + (nm === 1 ? " Wort" : " Wörter") : "keine – super!"}</small></button>
+        <button class="hbtn" id="hTest"><span class="hi" aria-hidden="true">📝</span>Test schreiben<small>mit Test-Code</small></button>
       </div>
-      <p class="muted" style="font-size:14px;margin:6px 0 0">Tipp: Du kannst mehrere ${L.Ss} antippen und so kombinieren.</p>
-      <div class="row" style="margin-top:12px">${HAS_CORE ? `<button class="chip corechip ${S.core ? "on" : ""}" id="coreChip" title="Grundwortschatz: die häufigsten Wörter jeder Station"># Nur Grundwortschatz</button>` : ""}
-        <span class="muted" style="font-size:15px">${words().length} Vokabeln ausgewählt${S.core ? " (Grundwortschatz #)" : ""}</span></div>
-      <div class="step"><b>3</b> Wähle dein Niveau</div>
-      <div class="grid g3">
-        ${['b','1','2'].map(k => [k, LEVELS[k]]).map(([k, L]) => `<button class="lvl ${S.level === k ? "on" : ""}" data-l="${k}"><span class="tag">${L.tag}</span><p>${L.txt}</p></button>`).join("")}
-      </div>
-      <div class="row" style="margin-top:22px;justify-content:flex-end">
-        <button class="btn big" id="go" ${S.level && words().length ? "" : "disabled"}>Los geht's! 🚀</button>
-      </div>
-    </div>`;
-  $("#unitSel").onchange = e => { S.unit = e.target.value; S.station = "all"; home(); };
-  document.querySelectorAll("#stChips .chip").forEach(b => b.onclick = () => {
-    const id = b.dataset.s;
-    if (id === "all") S.station = "all";
-    else { const ids = selIds(); setStations(ids.includes(id) ? ids.filter(x => x !== id) : [...ids, id]); }
-    home();
-  });
-  document.querySelectorAll(".lvl").forEach(b => b.onclick = () => { if (S.level !== b.dataset.l) S.core = HAS_CORE && b.dataset.l === "b"; S.level = b.dataset.l; home(); });
-  if ($("#coreChip")) $("#coreChip").onclick = () => { S.core = !S.core; home(); };
-  $("#go").onclick = () => { store.set(P_ + "last", { unit: S.unit, station: S.station, level: S.level, core: S.core }); menu(); };
+    </div>
+    <div class="hcol">
+      <section class="card journey">
+        <div class="jh"><div><h2>Deine Reise</h2><small>${esc(ju.name)}</small></div><button class="linkbtn" onclick="lernkarte()">Ganze Karte →</button></div>
+        <div class="jpath">${sts.map((s, i) => { const k = Game.stars(s.id), cur = n && s.id === n.s.id;
+          return `<button class="jnode s${k} ${cur ? "cur" : ""}" onclick="mapGo('${s.id}')" aria-label="${esc(s.name)}: ${k} von 3 Sternen"><span class="jdot">${k === 3 ? "✔" : i + 1}</span><span class="jname">${esc(s.name)}</span><span class="jstars">${mapStars(k)}</span></button>`; }).join("")}</div>
+      </section>
+      ${nb ? `<button class="card nbadge" onclick="Game.openProfile()"><span class="nbi" aria-hidden="true">${nb.b[1]}</span><span class="nbt"><b>Nächstes Abzeichen: ${esc(nb.b[2])}</b><span class="progress"><i style="width:${nb.pct}%"></i></span><small>${esc(nb.txt)} · ${P.badges.length} von ${BADGES.length} Abzeichen geschafft</small></span></button>`
+            : `<div class="card nbadge"><span class="nbi">🏆</span><b>Alle Abzeichen geschafft!</b></div>`}
+    </div>
+  </div>
+  <nav class="hfoot" aria-label="Weitere Funktionen">
+    <button class="linkbtn" onclick="Game.openProfile(true)">💾 Spielstand-Code</button>
+    <button class="linkbtn" onclick="progressQR()">📤 Fortschritt an Lehrkraft</button>
+    <button class="linkbtn" onclick="soundTest()">🔊 Ton-Test</button>
+    <button class="linkbtn" onclick="openTeacher()">Für Lehrkräfte</button>
+  </nav>`;
+  $("#goOn").onclick = weiterlernen; $("#hSel").onclick = auswahl; $("#hTest").onclick = () => testHome();
+  $("#hMis").onclick = () => { const l = Game.allMistakes().slice(0, 10); if (!l.length) return; S.level = S.level || "1"; Game.startEx("mistakes"); gaps(l); };
+  if (askName){
+    const save = () => { const v = $("#heroName").value.trim(); if (!v) return $("#heroName").focus(); setName(v); home(); };
+    $("#heroNameOk").onclick = save; $("#heroName").onkeydown = e => { if (e.key === "Enter") save(); };
+  }
 }
 
 function crumbs(){
@@ -8063,6 +8211,7 @@ function crumbs(){
 
 function updateXP(){ renderXP(); }
 function exAvailable(id){
+  if (exLock(id)) return false;
   const ws = words();
   if (id === "grammar"){ const u = unitById(S.unit); if (!u || !COURSE.grammar) return false; const sts = selIds().length ? u.stations.filter(s => selIds().includes(s.id)) : u.stations; const c = gramTopicsFor(u, sts); return c.length > 0 || gramReview(u, c).length > 0; }
   if (id === "pairs") return true;
@@ -8075,33 +8224,67 @@ function exAvailable(id){
 }
 function moreHint(){ return S.station !== "all" ? `Wähle zusätzliche ${L.Ss} aus.` : S.core ? "Schalte „# Nur Grundwortschatz“ aus." : `Wähle eine andere ${L.U}.`; }
 function runEx(id){ Game.startEx(id); ({ cards, memory, sort, gaps, forms, pairs, grammar, irregular, mistakes: () => { const l = Game.mistakeWords(); l.length ? gaps(l) : noTasks('🎯 Fehlerwörter'); } })[id](); }
-/* ---------- Übungsmenü ---------- */
-function menu(){
-  app.innerHTML = `
-    <div class="row" style="justify-content:space-between"><button class="btn sec" id="back">← Auswahl ändern</button>
-      <button class="btn teal" id="cert">🏅 Meine Urkunde</button></div>
-    <h1 style="margin-top:16px">Wähle eine Übung</h1>
-    ${crumbs()}
-    <div class="grid g2">
-      ${EXERCISES.map(e => { const r = RESULTS[resKey(e.id)]; const av = exAvailable(e.id);
-        if (!av) return `<button class="ex off" data-e="${e.id}" disabled><span class="ico">${e.ico}</span><span class="t">${e.t}</span><span class="d">${e.id === "mistakes" ? "Noch keine Fehlerwörter in dieser Auswahl. 👍" : "Für diese Auswahl gibt es zu wenige passende Wörter. " + moreHint()}</span></button>`;
-        return `<button class="ex" data-e="${e.id}"><span class="ico">${e.ico}</span><span class="t">${e.t}</span><span class="d">${e.d}</span>
-        <span class="row">${stars(r?.best)}<span class="muted" style="font-size:14px">${r ? "Bestes Ergebnis: " + r.best + " %" : "Noch nicht geübt"}</span></span></button>`; }).join("")}
-    </div>
-    <p class="note" style="margin-top:18px">💡 Tipp: Übe zuerst mit den Karteikarten. Für die Urkunde zählt dein bestes Ergebnis in jeder Übung.</p>`;
-  $("#back").onclick = home;
+/* ---------- Selbst auswählen (Unit, Station, Niveau, Übung auf einer Seite) ---------- */
+function auswahl(){
+  if (typeof TST !== "undefined") TST = null;
+  if (!HAS_CORE) S.core = false;
+  const us = units();
+  if (!unitById(S.unit)) { S.unit = us[0]?.id; S.station = "all"; }
+  const u = unitById(S.unit);
+  if (S.station !== "all") setStations(selIds().filter(id => u.stations.some(s => s.id === id)));
+  if (!S.level) S.level = "1";
+  const save = () => store.set(P_ + "last", { unit: S.unit, station: S.station, level: S.level, core: S.core });
+  const ustars = x => { const sts = x.stations.filter(s => (s.words || []).length); const got = sts.reduce((a, s) => a + Game.stars(s.id), 0); return sts.length ? Math.floor(got / (sts.length * 3) * 3) : 0; };
+  const rec = words().length ? pickEx(id => RESULTS[resKey(id)]?.best) : null;
+  const exs = [...EXERCISES.filter(e => e.id === rec), ...EXERCISES.filter(e => e.id !== rec)];
+  app.innerHTML = `<div id="selScr">
+    <div class="row selhead"><button class="iconbtn" onclick="home()" aria-label="Zurück zur Startseite">←</button><h1>Selbst auswählen</h1><div class="spacer"></div><button class="btn teal" id="cert">🏅 Meine Urkunde</button></div>
+    <div class="agrid">
+      <div>
+        <div class="step"><b>1</b> Welche ${L.U}?</div>
+        <div class="ugrid">${us.map(x => { const p = unitParts(x.name); return `<button class="ucard ${x.id === S.unit ? "on" : ""}" data-u="${esc(x.id)}">${p[0] ? `<small>${esc(p[0])}</small>` : ""}<b>${esc(p[1])}</b><span class="jstars">${mapStars(ustars(x))}</span></button>`; }).join("")}</div>
+        <div class="row" id="stChips" style="margin-top:12px">
+          <button class="chip ${S.station === "all" ? "on" : ""}" data-s="all">Alle ${L.Ss}</button>
+          ${u.stations.map(s => `<button class="chip ${selIds().includes(s.id) ? "on" : ""}" data-s="${esc(s.id)}">${esc(s.name)}</button>`).join("")}
+        </div>
+        <div class="row" style="margin-top:10px">${HAS_CORE ? `<button class="chip corechip ${S.core ? "on" : ""}" id="coreChip" title="Grundwortschatz: die häufigsten Wörter jeder Station"># Nur Grundwortschatz</button>` : ""}
+          <span class="muted" style="font-size:15px">${words().length} Vokabeln ausgewählt</span></div>
+        <div class="step"><b>2</b> Wie schwer?</div>
+        <div class="lgrid">${["b", "1", "2"].map(k => `<button class="lvl ${S.level === k ? "on" : ""}" data-l="${k}"><span class="lold">${LEVELS[k].old}</span><span class="tag">${LEVELS[k].tag}</span><span class="lsub">${LEVELS[k].txt}</span><span class="lex">${LEVELS[k].ex}</span></button>`).join("")}</div>
+      </div>
+      <div>
+        <div class="step"><b>3</b> Was möchtest du üben?</div>
+        <div class="exlist">${exs.map(e => { const r = RESULTS[resKey(e.id)];
+          const lk = exLock(e.id);
+          if (lk) return `<button class="exr locked" disabled><span class="ico" aria-hidden="true">🔒</span><span class="t">${e.t}<small>${esc(lk)}</small></span></button>`;
+          if (!exAvailable(e.id)) return `<button class="exr" disabled><span class="ico" aria-hidden="true">${e.ico}</span><span class="t">${e.t}<small>${e.id === "mistakes" ? "Keine Fehlerwörter in dieser Auswahl 👍" : "Zu wenige passende Wörter. " + moreHint()}</small></span></button>`;
+          return `<button class="exr ${e.id === rec ? "rec" : ""}" data-e="${e.id}"><span class="ico" aria-hidden="true">${e.ico}</span><span class="t">${e.t}<small>${e.d}</small></span>${e.id === rec ? '<span class="nexttag">Als Nächstes</span>' : ""}${stars(r?.best)}</button>`; }).join("")}</div>
+      </div>
+    </div></div>`;
+  app.querySelectorAll(".ucard").forEach(b => b.onclick = () => { S.unit = b.dataset.u; S.station = "all"; save(); auswahl(); });
+  app.querySelectorAll("#stChips .chip").forEach(b => b.onclick = () => {
+    const id = b.dataset.s;
+    if (id === "all") S.station = "all";
+    else { const ids = selIds(); setStations(ids.includes(id) ? ids.filter(x => x !== id) : [...ids, id]); }
+    save(); auswahl();
+  });
+  app.querySelectorAll(".lvl").forEach(b => b.onclick = () => { if (S.level !== b.dataset.l) S.core = HAS_CORE && b.dataset.l === "b"; S.level = b.dataset.l; save(); auswahl(); });
+  if ($("#coreChip")) $("#coreChip").onclick = () => { S.core = !S.core; save(); auswahl(); };
+  app.querySelectorAll(".exr[data-e]").forEach(b => b.onclick = () => { save(); runEx(b.dataset.e); });
   $("#cert").onclick = certificate;
-  document.querySelectorAll(".ex:not(.off)").forEach(b => b.onclick = () => runEx(b.dataset.e));
 }
+function menu(){ auswahl(); }
 
 function frame(title, instrDe, instrEn){
+  const LV = LEVELS[S.level] || LEVELS.b;
+  const sub = instrEn && S.level !== "b" && (LANG === "en" || ES_SUB[instrEn]) ? (LANG === "en" ? instrEn : ES_SUB[instrEn]) : "";
   app.innerHTML = `
-    <div class="topbar"><button class="btn sec" id="quit">✕ Beenden</button><div class="progress"><i id="prog"></i></div><span class="score" id="score">0 Punkte</span></div>
-    ${crumbs()}
-    <h2>${title}</h2>
-    <div class="instr">${instrDe}${instrEn && (LANG === "en" || ES_SUB[instrEn]) ? `<small>${LANG === "en" ? instrEn : ES_SUB[instrEn]}</small>` : ""}</div>
+    <div class="topbar fbar"><button class="xbtn" id="quit" aria-label="Übung beenden">✕</button><div class="progress"><i id="prog"></i></div><span class="score" id="score">0 Punkte</span></div>
+    <div class="fhead"><h2>${title}</h2><span class="pill ${LV.cls}">${LV.tag}</span></div>
+    <div class="instr"><button class="say sayde" id="sayInstr" aria-label="Anweisung vorlesen">🔊</button><span>${instrDe}${sub ? `<small>${sub}</small>` : ""}</span></div>
     <div id="stage"></div>`;
-  $("#quit").onclick = menu;
+  $("#quit").onclick = () => { const p = $("#prog"); if (p && parseFloat(p.style.width || "0") > 0 && !confirm("Übung wirklich beenden? Diese Runde wird nicht gewertet.")) return; menu(); };
+  $("#sayInstr").onclick = () => speakDe(instrDe);
   return $("#stage");
 }
 const setProg = (i, n) => { const p = $("#prog"); if (p) p.style.width = Math.round(i / n * 100) + "%"; };
@@ -8121,7 +8304,7 @@ function finish(ex, got, total){
     <p class="muted">${(old && pct > old.best) ? "Neuer Rekord! 🎉 " : ""}Dein bestes Ergebnis: ${RESULTS[k].best} %</p>
     ${Game.resultHTML()}
     <div class="row" style="justify-content:center;margin-top:16px">
-      <button class="btn" id="again">🔁 Nochmal</button><button class="btn sec" id="toMenu">Andere Übung</button><button class="btn teal" id="toCert">🏅 Urkunde</button>
+      <button class="btn" id="again">🔁 Nochmal</button><button class="btn sec" id="toMenu">Andere Übung</button><button class="btn teal" id="toCert">🏅 Urkunde</button><button class="btn sec" onclick="home()">🏠 Startseite</button>
     </div></div>`;
   $("#again").onclick = () => runEx(ex);
   $("#toMenu").onclick = menu; $("#toCert").onclick = certificate;
@@ -8418,7 +8601,7 @@ function quiz(st, steps, exId){
     else { Game.wrong(word()); beep(false); E.hideSkip(); E.reveal && E.reveal(); setTimeout(E.next, 2200); }
   };
   E.choice = (promptHTML, options, correct, after) => {
-    st.innerHTML = `<div class="task">${promptHTML}<div class="opts">${options.map((o, i) => `<button class="opt" data-i="${i}">${esc(o)}</button>`).join("")}</div><div class="fb" id="fb"></div>${E.skipBtn()}</div>`;
+    st.innerHTML = `<div class="task tw"><div class="tq">${promptHTML}</div><div class="ta"><div class="opts">${options.map((o, i) => `<button class="opt" data-i="${i}">${esc(o)}</button>`).join("")}</div><div class="fb" id="fb"></div>${E.skipBtn()}</div></div>`;
     let tried = false, locked = false;
     E.reveal = () => { locked = true; st.querySelectorAll(".opt").forEach(b => { if (options[b.dataset.i] === correct) b.classList.add("ok"); }); $("#fb").className = "fb bad"; $("#fb").textContent = "Das ist die richtige Lösung."; after && after(); };
     E.bindSkip(() => locked);
@@ -8431,8 +8614,8 @@ function quiz(st, steps, exId){
     });
   };
   E.typing = (promptHTML, target, hintHTML, onRight) => {
-    st.innerHTML = `<div class="task">${promptHTML}${hintHTML || ""}<div style="margin-top:14px"><input class="typein" id="ti" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Schreibe hier …" enterkeyhint="go">${accentBar()}</div>
-      <div class="row" style="justify-content:center;margin-top:14px"><button class="btn" id="chk">Prüfen ✔</button></div><div class="fb" id="fb"></div>${E.skipBtn()}</div>`;
+    st.innerHTML = `<div class="task tw"><div class="tq">${promptHTML}${hintHTML || ""}</div><div class="ta"><div style="margin-top:14px"><input class="typein" id="ti" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Schreibe hier …" enterkeyhint="go">${accentBar()}</div>
+      <div class="row" style="justify-content:center;margin-top:14px"><button class="btn chk" id="chk">Prüfen</button></div><div class="fb" id="fb"></div>${E.skipBtn()}</div></div>`;
     const ti = $("#ti"); ti.focus(); let tries = 0, locked = false, solvedAt = 0;
     const showSolution = () => {
       locked = true; ti.style.borderColor = "var(--verb)";
@@ -8533,17 +8716,20 @@ const fromAdv = adv => /ily$/.test(adv) ? adv.slice(0, -3) + "y" : /bly$/.test(a
 
 function buildFormTasks(ws, lv){ return LANG === "es" ? esFormTasks(ws, lv) : LANG === "fr" ? frFormTasks(ws, lv) : enFormTasks(ws, lv); }
 function enFormTasks(ws, lv){
-  const kinds = { b: ["past", "s"], 1: ["past", "pp", "ing"], 2: ["past", "pp", "ing"] }[lv];
+  const KT = { s: "sp_pos", past: "past_pos", pp: "pp_pos", ing: "pprog_pos" };
+  let kinds = { b: ["past", "s"], 1: ["past", "pp", "ing"], 2: ["past", "pp", "ing"] }[lv].filter(k => gramKnown(KT[k]));
+  if (kinds.length < 2 && gramKnown("sp_pos") && !kinds.includes("s")) kinds.push("s");
+  const okComp = gramKnown("comp"), okAdv = gramKnown("adjadv");
   const verbs = [], adjs = [], advs = [], sents = [];
   ws.forEach(w => {
     const one = firstVariant(w.en).toLowerCase();
     if (w.type === "v"){ const v = splitVerb(w.en); if (v) kinds.forEach(k => verbs.push({ cat: "verb", w, k, base: "to " + v.b + v.rest, ans: VFORM[k].f(v.b) + v.rest, v })); }
     if (w.type === "adj" && /^[a-z]+$/.test(one)){
       const c = compare(one);
-      if (c){ adjs.push({ cat: "comp", w, base: one, ans: c[0] }); if (lv !== "b") adjs.push({ cat: "sup", w, base: one, ans: c[1] }); }
-      if (ADV_OK.has(one)) advs.push({ cat: "adv", w, base: one, ans: toAdv(one) });
+      if (c && okComp){ adjs.push({ cat: "comp", w, base: one, ans: c[0] }); if (lv !== "b") adjs.push({ cat: "sup", w, base: one, ans: c[1] }); }
+      if (okAdv && ADV_OK.has(one)) advs.push({ cat: "adv", w, base: one, ans: toAdv(one) });
     }
-    if (w.type === "adv" && /ly$/.test(one)) advs.push({ cat: "adv", w, base: fromAdv(one), ans: one });
+    if (okAdv && w.type === "adv" && /ly$/.test(one)) advs.push({ cat: "adv", w, base: fromAdv(one), ans: one });
     const g = gapOf(w);
     if (g && ["v", "n", "adv", "adj"].includes(w.type)){
       const base = w.type === "adv" && /ly$/.test(one) ? fromAdv(one) : one.replace(/^to /, "");
@@ -9140,6 +9326,43 @@ const GMAP = {
 const GCOURSES = ["en5", "en6", "en7", "en8"];
 const unitNo = u => { const m = /\bUnit\s+(\d+)/i.exec(u && u.name || ""); return m ? +m[1] : 0; };
 const stNo = s => { const m = /^Station\s+(\d+)/i.exec(s && s.name || ""); return m ? +m[1] : 0; };
+
+/* Lernstand (Englisch): Welche Grammatik ist bis zur gewählten Unit/Station schon dran gewesen?
+   Frühere Bände zählen ganz, im aktuellen Band alle früheren Units und in der gewählten Unit
+   alle Stationen bis zur letzten ausgewählten. */
+function gramKnownSet(){
+  if (LANG !== "en") return null;
+  const ci = GCOURSES.indexOf(COURSE.id); if (ci < 0) return null;
+  const set = new Set(), add = st => Object.values(st).flat().forEach(t => set.add(t));
+  GCOURSES.slice(0, ci).forEach(c => Object.values(GMAP[c] || {}).forEach(add));
+  const u = unitById(S.unit), n = unitNo(u);
+  Object.entries(GMAP[COURSE.id] || {}).forEach(([un, st]) => {
+    if (+un < n) add(st);
+    else if (u && +un === n){
+      const sel = selIds().length ? u.stations.filter(s => selIds().includes(s.id)) : u.stations;
+      const maxI = Math.max(-1, ...sel.map(s => u.stations.indexOf(s)));
+      u.stations.forEach((s, i) => { const k = stNo(s); if (k && i <= maxI) (st[k] || []).forEach(t => set.add(t)); });
+    }
+  });
+  return set;
+}
+const gramKnown = t => { const s = gramKnownSet(); return !s || s.has(t); };
+function gramWhere(t){
+  const m = GMAP[COURSE.id] || {};
+  for (const un of Object.keys(m).map(Number).sort((a, b) => a - b))
+    for (const k of Object.keys(m[un]).map(Number).sort((a, b) => a - b))
+      if (m[un][k].includes(t)) return `ab Unit ${un}, Station ${k}`;
+  return "in einem späteren Schuljahr";
+}
+/* Sperrhinweis für eine Übung oder null */
+function exLock(id){
+  if (LANG !== "en" || !GMAP[COURSE.id]) return null;
+  const nm = t => (GTOPICS[t] || {}).t || t;
+  if (id === "irregular" && !gramKnown("past_pos")) return `Gibt es ${gramWhere("past_pos")} – wenn ihr das Simple past lernt.`;
+  if (id === "forms" && !["sp_pos", "past_pos", "comp", "adjadv"].some(gramKnown)) return `Gibt es ${gramWhere("sp_pos")} – wenn ihr „${nm("sp_pos")}“ lernt.`;
+  if (id === "grammar"){ const u = unitById(S.unit); if (u && !gramKnownSet().size && !gramTopicsFor(u, []).length) return `Gibt es ${gramWhere("imp")}.`; }
+  return null;
+}
 /* Themen einer Auswahl: Station 1/2 → ihre Grammatik, alles andere → Grammatik der ganzen Unit */
 function gramTopicsFor(u, stations){
   const m = (GMAP[COURSE.id] || {})[unitNo(u)]; if (!m) return [];
@@ -9393,7 +9616,7 @@ const Game = (() => {
     toast(`${b[1]} <b>${b[2]}</b><br><small>${b[3]}${on ? " – geschafft! ✔" : " – noch nicht geschafft"}</small>`);
   }
   function loadFrom(inp, msg){
-    if (load(inp.value)){ msg.textContent = "✔ Spielstand geladen!"; toast("✔ Spielstand geladen!"); setTimeout(() => { if ($("#unitSel")) home(); if ($("#profileModal").classList.contains("show")) openProfile(); }, 700); return true; }
+    if (load(inp.value)){ msg.textContent = "✔ Spielstand geladen!"; toast("✔ Spielstand geladen!"); setTimeout(() => { if ($("#homeScr")) home(); if ($("#profileModal").classList.contains("show")) openProfile(); }, 700); return true; }
     const other = COURSES.find(c => c.id !== COURSE.id && decode(inp.value, c.salt));
     if (other){
       msg.innerHTML = `Dieser Code gehört zum Kurs <b>${esc(other.title)}</b>. <button type="button" class="btn teal" id="codeSwitch" style="margin-top:6px">Zu ${esc(other.title)} wechseln und laden</button>`;
@@ -9415,11 +9638,7 @@ const Game = (() => {
     $("#profileModal").classList.remove("show"); home(); toast("👋 Bereit für den nächsten Spieler!");
   }
   /* XP-Chip: auf der Startseite zur Fortschritt-Karte springen, sonst Fenster öffnen */
-  function chip(){
-    const pc = $("#pcard");
-    if (pc && $("#unitSel")){ pc.scrollIntoView({ behavior: "smooth", block: "start" }); pc.classList.remove("flash"); void pc.offsetWidth; pc.classList.add("flash"); }
-    else openProfile();
-  }
+  function chip(){ openProfile(); }
   function openProfile(focusCode){
     rollDay();
     const m = $("#profileModal"); m.classList.add("show");
@@ -9431,6 +9650,8 @@ const Game = (() => {
         <div><b>${P.weekStreak}</b><small>Wochen in Folge</small></div>
         <div><b>${nm}</b><small>Fehlerwörter</small></div>
       </div>
+      <h3>Aussehen</h3>
+      <div class="row">${[["auto", "Automatisch"], ["light", "☀️ Hell"], ["dark", "🌙 Dunkel"]].map(([k, n]) => `<button class="chip ${getTheme() === k ? "on" : ""}" data-t="${k}">${n}</button>`).join("")}</div>
       <h3>💾 Spielstand-Code</h3>
       <p class="muted" style="font-size:14px;margin:0 0 6px">Auf einem Leihgerät: Code ins Heft schreiben und beim nächsten Mal hier eingeben. Er speichert XP, Wochen-Serie und Abzeichen.</p>
       <div class="codebox"><b class="code">${code()}</b></div>
@@ -9445,15 +9666,37 @@ const Game = (() => {
     $("#codeLoad").onclick = () => loadFrom($("#codeIn"), $("#codeMsg"));
     $("#codeIn").onkeydown = e => { if (e.key === "Enter") $("#codeLoad").click(); };
     $("#switchBtn").onclick = () => switchPlayer($("#switchBtn"));
+    $("#profileBody").querySelectorAll("[data-t]").forEach(b => b.onclick = () => { setTheme(b.dataset.t); openProfile(); });
     if (focusCode) setTimeout(() => $("#codeIn").focus(), 50);
   }
-  return { stars, correct, wrong, miss, startEx, finishEx, resultHTML, homeHTML, openProfile, badgeInfo, loadFrom, switchPlayer, chip, mistakeWords, code, decode, load, reset, toast,
+  function goal(){ rollDay(); const cur = Math.min(P.todayXP, DAY_GOAL); return { cur, max: DAY_GOAL, pct: Math.round(cur / DAY_GOAL * 100) }; }
+  function stScores(sid){ return (P.st || {})[sid] || {}; }
+  function allMistakes(){
+    const seen = new Set();
+    return units().flatMap(u => u.stations.flatMap(s => s.words || [])).filter(w => { const k = wkey(w); if (!P.mistakes[k] || seen.has(k)) return false; seen.add(k); return true; })
+      .sort((a, b) => P.mistakes[wkey(b)].n - P.mistakes[wkey(a)].n);
+  }
+  /* nächstes erreichbares Abzeichen mit Fortschritt */
+  function nextBadge(){
+    rollDay();
+    const B = id => BADGES.find(b => b[0] === id);
+    if (!P.badges.includes("start")) return { b: B("start"), pct: 0, txt: "Mach deine erste Übung" };
+    const c = [[100, "xp100", P.xp, "x"], [500, "xp500", P.xp, "x"], [1000, "xp1000", P.xp, "x"], [2500, "xp2500", P.xp, "x"], [5000, "xp5000", P.xp, "x"],
+      [DAY_GOAL, "goal", P.todayXP, "d"], [2, "w2", P.weekStreak, "w"], [4, "w4", P.weekStreak, "w"], [10, "fix10", P.repaired, "f"], [50, "fix50", P.repaired, "f"]]
+      .filter(x => !P.badges.includes(x[1])).map(([n, id, cur, k]) => ({ b: B(id), pct: Math.min(99, Math.round(cur / n * 100)), rest: Math.max(1, n - cur), k }));
+    if (!c.length){ const r = BADGES.find(b => !P.badges.includes(b[0])); return r ? { b: r, pct: 0, txt: r[3] } : null; }
+    c.sort((a, b) => (a.k === "w") - (b.k === "w") || b.pct - a.pct); const x = c[0];
+    x.txt = x.k === "w" ? `Noch ${x.rest} ${x.rest === 1 ? "Woche" : "Wochen"} hintereinander üben` : x.k === "d" ? `Heute noch ${x.rest} XP` : x.k === "x" ? `Noch ${x.rest} XP` : `Noch ${x.rest} Fehlerwörter verbessern`;
+    return x;
+  }
+  return { goal, stScores, allMistakes, nextBadge, stars, correct, wrong, miss, startEx, finishEx, resultHTML, homeHTML, openProfile, badgeInfo, loadFrom, switchPlayer, chip, mistakeWords, code, decode, load, reset, toast,
            get xp(){ return P.xp; }, get weekStreak(){ return P.weekStreak; }, get profile(){ return P; } };
 })();
 /* Spielstand-Code, der vor einem Kurswechsel eingegeben wurde, jetzt laden */
 try { const pc = localStorage.getItem("g_pendingcode");
   if (pc){ localStorage.removeItem("g_pendingcode"); if (Game.load(pc)) setTimeout(() => Game.toast("✔ Spielstand geladen!"), 900); } } catch(e){}
 function renderXP(pulse){
+  renderAvatar();
   const e = $("#xp"); if (!e) return;
   e.innerHTML = "⚡ " + Game.xp + " XP" + (Game.weekStreak > 1 ? " · 🔥" + Game.weekStreak : "");
   if (pulse){ e.classList.remove("pulse"); void e.offsetWidth; e.classList.add("pulse"); }
@@ -9627,7 +9870,7 @@ function showQR(title, text, note){
 }
 /* ---------- Fortschritt an die Lehrkraft ---------- */
 function progressQR(){
-  if (!S.name){ Game.toast("✏️ Trag zuerst oben deinen Vornamen ein."); const n = $("#nameIn"); if (n) n.focus(); return; }
+  if (!S.name){ Game.toast("✏️ Trag zuerst deinen Vornamen ein."); Game.openProfile(); setTimeout(() => { const n = $("#nameIn"); if (n) n.focus(); }, 60); return; }
   const P = Game.profile, cut = (s, n) => String(s).replace(/[|^~\n]/g, "/").slice(0, n);
   const orig = new Map(); BUILTIN.units.forEach(u => u.stations.forEach(s => (s.words || []).forEach(w => orig.set(norm(w.en) + "|" + norm(w.de), w))));
   const mis = Object.entries(P.mistakes).sort((a, b) => b[1].n - a[1].n).slice(0, 12)
@@ -9857,26 +10100,31 @@ function irrRow(f, show){
 }
 function irregular(){
   if (LANG !== "en") return noTasks("🔀 Irregular verbs");
-  const lv = S.level, pool = irrPool();
+  const lv = S.level, pool = irrPool(), PO = !gramKnown("pp_pos");
   if (pool.length < 5) return noTasks("🔀 Irregular verbs");
   const steps = []; let k = 0;
   const take = n => { const out = []; while (out.length < n){ out.push(pool[k % pool.length]); k++; } return uniq(out); };
   const wordStep = (b, run) => ({ word: irrWord(b), run });
   /* 1) Zuordnen: Infinitiv ↔ Simple past (Basis) bzw. ↔ Past participle (★) */
   if (lv !== "2"){
-    const vs = take(lv === "b" ? 5 : 6), col = lv === "b" ? 1 : 2;
+    const vs = take(lv === "b" ? 5 : 6), col = lv === "b" || PO ? 1 : 2;
     const pairs = vs.map(b => ({ a: b, b: irrFirst(irrForms(b)[col]), kind: "fam" }));
     if (new Set(pairs.map(p => norm(p.b))).size === pairs.length)
-      steps.push(matchStep(pairs, lv === "b" ? "Welche Simple-past-Form gehört zum Verb?" : "Welches Past participle gehört zum Verb?", false, false));
+      steps.push(matchStep(pairs, col === 1 ? "Welche Simple-past-Form gehört zum Verb?" : "Welches Past participle gehört zum Verb?", false, false));
   }
   /* 2) Form auswählen (Basis) */
   if (lv === "b") take(6).forEach((b, i) => {
-    const kk = i % 3 === 2 ? 2 : 1, ans = irrFirst(irrForms(b)[kk]);
+    const kk = i % 3 === 2 && !PO ? 2 : 1, ans = irrFirst(irrForms(b)[kk]);
     steps.push(wordStep(b, E => E.choice(`<p class="muted">${kk === 1 ? "Simple past" : "Past participle"} von …</p><div class="prompt">${esc(b)}</div>${irrDe(b) ? `<p class="muted" style="margin:2px 0">(${esc(irrDe(b))})</p>` : ""}`,
       shuffle([ans, ...irrWrong(b, kk).slice(0, 2)]), ans, () => speak(irrForms(b).map(irrFirst).join(", ")))));
   });
   /* 3) Formen-Tabelle */
-  if (lv !== "b") take(lv === "1" ? 4 : 4).forEach(b => {
+  if (lv !== "b" && PO) take(lv === "1" ? 6 : 8).forEach(b => {
+    const f = irrForms(b);
+    steps.push(wordStep(b, E => E.typing(`<p class="muted">Schreibe die <b>Simple-past</b>-Form.</p><div class="prompt">${esc(b)}</div>${lv === "1" && irrDe(b) ? `<p class="muted" style="margin:2px 0">(${esc(irrDe(b))})</p>` : ""}`,
+      f[1], lv === "1" ? letterHint(irrFirst(f[1])) : "", () => speak(b + ", " + irrFirst(f[1])))));
+  });
+  if (lv !== "b" && !PO) take(lv === "1" ? 4 : 4).forEach(b => {
     const f = irrForms(b), giv = lv === "1" ? 0 : Math.floor(Math.random() * 3);
     const miss = [0, 1, 2].filter(i => i !== giv);
     miss.forEach((m, j) => steps.push(wordStep(b, E => {
@@ -9888,7 +10136,7 @@ function irregular(){
   /* 4) Sätze mit Signalwörtern */
   const withSent = pool.filter(b => IRR_SENT[b]);
   shuffle(withSent).slice(0, lv === "b" ? 3 : 4).forEach((b, i) => {
-    const t = i % 2, sent = IRR_SENT[b][t], ans = irrForms(b)[t + 1], parts = sent.split("___");
+    const t = PO ? 0 : i % 2, sent = IRR_SENT[b][t], ans = irrForms(b)[t + 1], parts = sent.split("___");
     const tense = t === 0 ? "Simple past" : "Present perfect";
     const head = `<p class="muted">${lv === "2" ? "Setze die richtige Form ein. Achte auf die Signalwörter!" : `Setze die richtige Form ein: <b>${tense}</b>`}</p>
       <div class="sent">${esc(parts[0])}<span class="gap" id="gp">&nbsp;</span>${esc(parts[1])}</div><p class="muted">(${esc(b)})</p>`;
@@ -9898,7 +10146,7 @@ function irregular(){
       : E.typing(head, ans, "", done)));
   });
   /* 5) Muster erkennen + Fehler finden (★★) */
-  if (lv === "2"){
+  if (lv === "2" && !PO){
     const pats = Object.keys(IRR_PAT);
     shuffle(pool.filter(b => !/\//.test(IRR[b].join("")))).slice(0, 3).forEach(b => {
       const f = irrForms(b), p = irrPattern(b);
@@ -9934,7 +10182,7 @@ function certificate(){
   app.innerHTML = `
     <div class="row" style="justify-content:space-between;margin-bottom:14px"><button class="btn sec" id="back">← Zurück</button>
       <button class="btn teal" id="print" ${doneRows.length && S.name ? "" : "disabled"}>🖨️ Urkunde drucken</button></div>
-    ${!S.name ? '<p class="note">✍️ Trage oben rechts deinen Vornamen ein, damit er auf der Urkunde steht.</p>' : ""}
+    ${!S.name ? '<p class="note">✍️ Tippe oben rechts auf dein Profil und trage deinen Vornamen ein, damit er auf der Urkunde steht.</p>' : ""}
     ${!doneRows.length ? '<p class="note">Du hast für diese Auswahl noch keine Übung gemacht. Übe zuerst – dann bekommst du deine Urkunde!</p>' :
       !complete ? `<p class="note">Du hast ${doneRows.length} von ${rows.length} Übungen geschafft. Ab 4 Übungen kannst du den Titel „${L.cert[1]}“ oder „${L.cert[0]}“ bekommen!</p>` : ""}
     <div id="printArea">
@@ -9974,7 +10222,7 @@ function validate(d){
   return d;
 }
 function msg(t, ok){ const m = $("#importMsg"); m.classList.remove("hidden"); m.style.background = ok ? "#e6f6ec" : "#fdeaea"; m.textContent = t; }
-$("#teacherBtn").onclick = () => $("#teacher").classList.add("show");
+
 $("#closeTeacher").onclick = () => { $("#teacher").classList.remove("show"); home(); };
 $("#tplBtn").onclick = () => download(COURSE.id + "-vokabeln-vorlage.json", { units: [{ id: "unit3", name: "Unit 3 – Titel", stations: [
   { id: "unit3-s1", name: "Station 1 – Titel", words: [
@@ -10056,7 +10304,8 @@ $("#listBtn").onclick = () => { $("#teacher").classList.remove("show"); listView
 /* ---------- Name ---------- */
 const nameIn = $("#nameIn");
 nameIn.value = S.name;
-nameIn.oninput = () => { S.name = nameIn.value.trim(); store.set(P_ + "name", S.name); if ($("#print")) certificate(); else if ($("#unitSel")) home(); };
+nameIn.oninput = () => { S.name = nameIn.value.trim(); store.set(P_ + "name", S.name); renderAvatar(); if ($("#print")) certificate(); };
+nameIn.onchange = () => { if ($("#homeScr")) home(); };
 
 updateXP();
 /* ---------- Kurswahl ---------- */
@@ -10078,10 +10327,16 @@ function chooseCourse(){
         : '<p class="muted">Kommt bald.</p>'}`).join("")}`;
   app.querySelectorAll("[data-c]").forEach(b => b.onclick = () => b.dataset.c === COURSE.id && !NEED_CHOICE ? home() : setCourse(b.dataset.c));
 }
-document.body.classList.toggle("dark", COURSE.theme === "dark");
+function getTheme(){ try { return localStorage.getItem("g_theme") || "auto"; } catch(e){ return "auto"; } }
+function applyTheme(){
+  const th = getTheme(), dark = th === "dark" || (th === "auto" && COURSE.theme === "dark");
+  document.body.classList.toggle("dark", dark);
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = dark ? "#0d1321" : "#ff6b35";
+}
+function setTheme(th){ try { localStorage.setItem("g_theme", th); } catch(e){} applyTheme(); }
+applyTheme();
 document.body.dataset.lang = LANG;
-if (!NEED_CHOICE){ $("#cSwitch").hidden = false; $("#cMark").textContent = COURSE.mark; $("#cSub").textContent = L.flag + " " + COURSE.title + " · " + COURSE.book; }
-{ const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = COURSE.theme === "dark" ? "#0d1321" : "#ff6b35"; }
+if (!NEED_CHOICE){ $("#cSwitch").hidden = false; $("#cMark").textContent = COURSE.mark; $("#cTitle").textContent = COURSE.title; $("#cSub").textContent = COURSE.book; }
 /* Akzent-Tasten: Zeichen ins zuletzt benutzte Eingabefeld einfügen */
 let LAST_INPUT = null;
 document.addEventListener("focusin", e => { if (e.target.matches && e.target.matches("input.typein")) LAST_INPUT = e.target; });
@@ -10095,6 +10350,8 @@ document.addEventListener("click", e => {
 { const _home0 = home; home = function(){ _home0(); app.insertAdjacentHTML("beforeend", versionLine()); if (window.VT_SERVER && VT_SERVER.onHome) VT_SERVER.onHome(app); };
   const _cc0 = chooseCourse; chooseCourse = function(){ _cc0(); app.insertAdjacentHTML("beforeend", versionLine()); };
   if (!/[?&]test=/.test(location.search)) setTimeout(maybeShowNews, 700); }
+/* Fokus-Modus (ohne Kopfzeile) während einer Übung, breites Layout auf Start- und Auswahlseite */
+new MutationObserver(() => { const f = !!app.querySelector(":scope > .fbar"); document.body.classList.toggle("focus", f); document.body.classList.toggle("wide", f || !!app.querySelector("#homeScr, #selScr")); }).observe(app, { childList: true });
 if (NEED_CHOICE) chooseCourse(); else { home(); renderXP(); }
 { const q = new URLSearchParams(location.search).get("test"); if (q && !NEED_CHOICE) testHome(q); }
 </script>

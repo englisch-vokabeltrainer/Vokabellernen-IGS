@@ -3,6 +3,22 @@
 Schema 1.X.Y: X steigt bei neuen Funktionen oder Kursen, Y bei Korrekturen.
 Vokabeltrainer und Lehrkraft-Zentrale tragen immer dieselbe Versionsnummer und sollten gemeinsam hochgeladen werden.
 
+## 1.9.1 – 17.12.2026
+- Englisch: Grammatik wird nur geübt, wenn sie bis zur gewählten Unit/Station schon dran war (z. B. Irregular verbs erst ab dem Simple past)
+- Wortformen fragt nur bekannte Formen ab (he/she/it, Simple past, -ing, Past participle, Steigerung, Adverbien)
+- Irregular verbs: vor dem Present Perfect nur Simple-past-Formen
+- Noch nicht freigeschaltete Übungen erscheinen mit Schloss und dem Hinweis, ab wann es sie gibt
+
+## 1.9.0 – 17.12.2026
+- Neue Startseite: Der große Knopf „Weiterlernen“ startet automatisch die passende Station und Übung
+- Startseite zeigt die Reise durch die aktuelle Unit, das Tagesziel und nur das nächste Abzeichen
+- „Selbst auswählen“: Units als große Karten, Niveaus Leicht / Mittel / Profi (= Basis / ★ / ★★) mit Beispiel, Übungen mit Empfehlung „Als Nächstes“
+- Fokus-Modus beim Üben: ohne Kopfzeile, großer ✕-Knopf mit Nachfrage, größere Eingabe und Knöpfe, deutliche Rückmeldung
+- iPad im Querformat: Aufgabe links, Antwort rechts – alles bleibt über der Bildschirmtastatur sichtbar
+- Anweisungen lassen sich vorlesen; die englische/spanische Unterzeile erscheint erst ab Niveau Mittel
+- Name, Spielstand-Code, Abzeichen und Aussehen (hell/dunkel) im Profil oben rechts; Ton-Test und Lehrkraft-Bereich in der Fußzeile
+- Fehlerwörter des ganzen Kurses direkt von der Startseite üben
+
 ## 1.8.2 – 17.12.2026
 
 - „Kurs wechseln“ steht jetzt als großer Knopf oben links neben dem Kurskürzel
